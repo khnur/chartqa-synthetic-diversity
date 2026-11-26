@@ -2,8 +2,6 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{1.8pt}
-\caption{Raising accuracy further (\%; all models evaluated on the same machine; mean over training seeds, their number in brackets when more than one, otherwise seed 0). Held-out styles: all questions and by type (as in Table~\ref{tab:breakdown}, with second/third highest and count-above-threshold questions moved from reading to rank/count). Templ.: template-only generator. Calculator: the arithmetic the model writes is evaluated in Python, keeping the sign of its answer (no retraining).}
-\label{tab:push}
 \begin{tabular}{lcccccc}
 \toprule
  & & \multicolumn{4}{c}{Synthetic, held-out styles} & \\
@@ -11,13 +9,15 @@
 Model & ChartQA & all & read. & rank/cnt. & arith. & Templ. \\
 \midrule
 Zero-shot & 65.3 & 39.3 & 79.6 & 41.2 & 10.8 & 45.1 \\
-+Diverse styles\,{\scriptsize[3]} & 65.4 & 47.4 & 85.6 & 44.7 & 21.5 & 47.2 \\
++Diverse styles\,{\scriptsize(3)} & 65.4 & 47.4 & 85.6 & 44.7 & 21.5 & 47.2 \\
 \;+image-enc.\ LoRA & 64.4 & 51.2 & 88.6 & 50.5 & 25.4 & 51.6 \\
 \;+worked calc. & 65.2 & 70.2 & 84.6 & 47.0 & 66.0 & 60.2 \\
 \;+worked calc., control & 65.0 & 68.5 & 84.2 & 40.1 & 64.6 & 59.6 \\
-\;+both\,{\scriptsize[3]} & 65.1 & 73.0 & 87.4 & 48.5 & 69.0 & 60.8 \\
+\;+both\,{\scriptsize(3)} & 65.1 & 73.0 & 87.4 & 48.5 & 69.0 & 60.8 \\
 \;+worked calc., calculator & 65.2 & 78.7 & 84.6 & 47.0 & 82.3 & 63.6 \\
-\;+both, calculator\,{\scriptsize[3]} & 65.1 & 82.3 & 87.4 & 48.5 & 87.0 & 65.6 \\
+\;+both, calculator\,{\scriptsize(3)} & 65.1 & 82.3 & 87.4 & 48.5 & 87.0 & 65.6 \\
 \bottomrule
 \end{tabular}
+\caption{Raising accuracy further (\%; all models evaluated on the same machine; mean over training seeds, their number in parentheses when more than one, otherwise seed 0). Held-out styles: all questions and by type (as in Table~\ref{tab:breakdown}, with second/third highest and count-above-threshold questions moved from reading to rank/count). Templ.: template-only generator. Calculator: the arithmetic the model writes is evaluated in Python, keeping the sign of its answer (no retraining).}
+\label{tab:push}
 \end{table}

@@ -288,15 +288,23 @@ def push_numbers():
     return m
 
 
+def caption_below(L):
+    """CVPR template style: a table's caption and label go below the tabular."""
+    cap = [x for x in L if x.startswith((r"\caption{", r"\label{"))]
+    rest = [x for x in L if x not in cap]
+    i = rest.index(r"\end{tabular}") + 1
+    return rest[:i] + cap + rest[i:]
+
+
 def push_table(P):
     rows = [("zeroshot", "Zero-shot"), ("diverse", "+Diverse styles"), ("vis", r"\;+image-enc.\ LoRA"),
             ("cot", r"\;+worked calc."), ("cot44", r"\;+worked calc., control"), ("viscot", r"\;+both"),
             ("cot_calc", r"\;+worked calc., calculator"), ("viscot_calc", r"\;+both, calculator")]
-    rows = [(t, name + (r"\,{\scriptsize[%d]}" % P["seeds"][t] if P["seeds"].get(t, 0) > 1 else "")) for t, name in rows
+    rows = [(t, name + (r"\,{\scriptsize(%d)}" % P["seeds"][t] if P["seeds"].get(t, 0) > 1 else "")) for t, name in rows
             if P["seeds"].get(t, 0) > 0]
     L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{1.8pt}",
          r"\caption{Raising accuracy further (\%; all models evaluated on the same machine; mean over training seeds, "
-         r"their number in brackets when more than one, otherwise seed 0). Held-out styles: all questions and by type "
+         r"their number in parentheses when more than one, otherwise seed 0). Held-out styles: all questions and by type "
          r"(as in Table~\ref{tab:breakdown}, with second/third highest and count-above-threshold questions moved from "
          r"reading to rank/count). Templ.: template-only generator. "
          r"Calculator: the arithmetic the model writes is evaluated in Python, keeping the sign of its answer (no retraining).}",
@@ -309,7 +317,7 @@ def push_table(P):
                 a.get("tmpl_test_diverse")]
         L.append("%s & %s \\\\" % (name, " & ".join("--" if v is None else "%.1f" % v for v in vals)))
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    open(os.path.join(REP, "push_table.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(REP, "push_table.tex"), "w", encoding="utf-8").write("\n".join(caption_below(L)) + "\n")
 
 
 def tex_tables(A):
@@ -335,7 +343,7 @@ def tex_tables(A):
             cells.append(t + (r"\,{\scriptsize$\pm$%.1f}" % sd if sd is not None else ""))
         L.append("%s & %s \\\\" % (ROW[c], " & ".join(cells)))
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
-    open(os.path.join(REP, "results_table.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(REP, "results_table.tex"), "w", encoding="utf-8").write("\n".join(caption_below(L)) + "\n")
 
     rows = [("real", "fixed", "Real only $\\rightarrow$ +Fixed styles"), ("real", "diverse", "Real only $\\rightarrow$ +Diverse styles"),
             ("fixed", "diverse", "+Fixed styles $\\rightarrow$ +Diverse styles"),
@@ -355,7 +363,7 @@ def tex_tables(A):
             cells.append(r"{\bfseries\boldmath %s}" % t if v["ci95"][0] > 0 or v["ci95"][1] < 0 else t)
         L.append("%s & %s \\\\" % (name, " & ".join(cells)))
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
-    open(os.path.join(REP, "contrasts_table.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(REP, "contrasts_table.tex"), "w", encoding="utf-8").write("\n".join(caption_below(L)) + "\n")
 
     s = "syn_test_heldout"
     n = A["by_heldout_attr"]["fixed"]["n"]
@@ -376,7 +384,7 @@ def tex_tables(A):
         L.append("%s & %.1f & %.1f & %.1f & %.1f & %.1f & %s \\\\" % (short[c], g["reading"], g["arithmetic"], at["dark"],
                  at["mono_font"], at["warm_palette"], "%.1f" % w["template"] if w else "--"))
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    open(os.path.join(REP, "breakdown_table.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(REP, "breakdown_table.tex"), "w", encoding="utf-8").write("\n".join(caption_below(L)) + "\n")
 
 
 def fig_styles():

@@ -1,0 +1,13 @@
+# Google Colab's default stack (Python 3.13) plus one pin. Team6_Pipeline.ipynb ran on 2026-11-26 with
+# torch 2.14.1+cu130, transformers 5.22.1 and peft 0.21.2; our main runs used Colab's default stack of mid-November.
+# On Colab, uninstall torchao first (pip uninstall -y torchao): recent peft refuses Colab's old torchao.
+torch
+transformers
+peft==0.21.2
+huggingface_hub
+numpy
+pandas
+matplotlib
+pillow
+# demo.ipynb only
+gradio==6.31.0

@@ -25,7 +25,7 @@ from matplotlib.patches import Patch
 
 import analyze as an
 import analyze_push as ap
-from make_report_assets import ROW, fmt_int, tex_lr
+from make_report_assets import ROW, caption_below, fmt_int, tex_lr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES, PUSH, REP = (os.path.join(HERE, d) for d in ("results", "results_push", "report"))
@@ -203,7 +203,7 @@ def lr_table():
     L += [" & ".join(b(lr, t) for t in (tex_lr(lr), "%.1f" % cqa, "%.1f" % syn, "%.1f" % mean)) + r" \\"
           for lr, cqa, syn, mean in rows]
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    open(os.path.join(REP, "lr_table.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(REP, "lr_table.tex"), "w", encoding="utf-8").write("\n".join(caption_below(L)) + "\n")
 
 
 def _check():
