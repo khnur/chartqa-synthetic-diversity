@@ -1,0 +1,80 @@
+# Public repo: ignore everything at the top level, then re-include what we ship.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/NOTICE
+!/requirements.txt
+!/heldout_examples.png
+# pipeline notebook (course deliverable)
+!/Team6_Pipeline.ipynb
+# pipeline (runs on Colab)
+!/llm_datagen.py
+!/qa_ops.py
+!/chartgen.py
+!/data_build.py
+!/smol_common.py
+!/train_smol.py
+!/eval_smol.py
+!/choose_lr.py
+!/run_queue.py
+!/jobs.json
+!/jobs_push.json
+!/_launch_llm.py
+!/_launch_queue.py
+!/_status.py
+!/_collect.py
+!/_push_setup.py
+!/_fetch_examples.py
+!/_demo_test.py
+# analysis and report assets (laptop)
+!/analyze.py
+!/analyze_push.py
+!/make_report_assets.py
+!/make_dataset_assets.py
+!/make_extra_figs.py
+!/build_final_deck.js
+# progress talk (Oct 20)
+!/colab_baseline_eval.py
+!/colab_data_stats.py
+!/colab_lora_pilot.py
+!/paired_ci.py
+!/build_deck.js
+!/_launch.py
+!/_launch_stats.py
+# demo
+!/demo.ipynb
+!/demo_examples.zip
+!/adapter.zip
+# final presentation
+!/Team6_FinalPresentation_Improving_Chart_Question_Answering_through_Synthetic_Visual_Diversity.pptx
+!/Team6_Demo_Video.mp4
+# data, report, results
+!/llm_data/
+!/out/
+!/report/
+!/results/
+!/results_push/
+
+# ---- excluded inside kept folders ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.log
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/bib.out
+# per-question predictions and job logs ship as results_eval.zip (analyze*.py extract them)
+results/eval/
+results/logs/
+results/examples.zip
+results_push/eval/
+results_push/logs/
+# >100 MB: not in git
+*.safetensors
+adapters.zip
+results_push/adapters_push.zip

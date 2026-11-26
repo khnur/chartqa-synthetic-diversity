@@ -1,0 +1,64 @@
+{
+ "gpu": "Tesla T4",
+ "steps_timed": 10,
+ "longest_edge_1024_batch_4": {
+  "batch_size": 4,
+  "total_params_M": 507.5,
+  "trainable_lora_params_M": 4.34,
+  "trainable_pct": 0.86,
+  "vision_trainable_params": 0,
+  "image_tokens_per_sample": 320,
+  "peak_mem_gb": 6.45,
+  "sec_per_step": 1.25,
+  "samples_per_sec": 3.2,
+  "est_minutes_10k_samples_1_epoch": 52.1,
+  "losses": [
+   4.7518,
+   4.9066,
+   4.8855,
+   4.8975,
+   4.861,
+   4.2771,
+   4.5184,
+   4.5702,
+   4.3216,
+   4.3218,
+   4.2686,
+   4.3495,
+   4.1896,
+   3.9177
+  ]
+ },
+ "longest_edge_2048_batch_4": {
+  "batch_size": 4,
+  "oom": true
+ },
+ "longest_edge_2048_batch_1": {
+  "batch_size": 1,
+  "total_params_M": 507.5,
+  "trainable_lora_params_M": 4.34,
+  "trainable_pct": 0.86,
+  "vision_trainable_params": 0,
+  "image_tokens_per_sample": 832,
+  "peak_mem_gb": 8.46,
+  "sec_per_step": 1.17,
+  "samples_per_sec": 0.85,
+  "est_minutes_10k_samples_1_epoch": 195.0,
+  "losses": [
+   2.4829,
+   2.8276,
+   2.7477,
+   2.866,
+   2.7078,
+   3.172,
+   3.1127,
+   3.1898,
+   2.5438,
+   2.5665,
+   2.6164,
+   2.4364,
+   2.9216,
+   2.7919
+  ]
+ }
+}

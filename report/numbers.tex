@@ -1,0 +1,903 @@
+\newcommand{\ChartqaTrainQA}{28{,}299}
+\newcommand{\ChartqaTrainBarQA}{23{,}393}
+\newcommand{\ChartqaTrainBarCharts}{15{,}581}
+\newcommand{\ChartqaValBarQA}{1{,}473}
+\newcommand{\ChartqaTestQA}{2{,}500}
+\newcommand{\ChartqaTestBarQA}{1{,}927}
+\newcommand{\NumDomains}{63}
+\newcommand{\MultiPct}{26}
+\newcommand{\TableAcceptance}{54}
+\newcommand{\RewriteVerified}{81}
+\newcommand{\NumOps}{21}
+\newcommand{\TrainTables}{1{,}966}
+\newcommand{\ValTables}{97}
+\newcommand{\TestTables}{297}
+\newcommand{\TrainQ}{7{,}559}
+\newcommand{\ValQ}{896}
+\newcommand{\TestQ}{2{,}863}
+\newcommand{\CompareKept}{16}
+\newcommand{\CompareTried}{1{,}768}
+\newcommand{\TmplQ}{1{,}580}
+\newcommand{\LlamaMinutes}{75}
+\newcommand{\LoraRank}{16}
+\newcommand{\TrainableM}{8.7}
+\newcommand{\LR}{$4\times10^{-4}$}
+\newcommand{\TrainExamples}{15{,}000}
+\newcommand{\HalfExamples}{7{,}500}
+\newcommand{\TrainSteps}{937}
+\newcommand{\NumSeeds}{3}
+\newcommand{\RunMinutes}{23}
+\newcommand{\AccZsCqa}{65.2}
+\newcommand{\AccZsSFix}{39.7}
+\newcommand{\AccZsSFam}{40.8}
+\newcommand{\AccZsSHeld}{39.3}
+\newcommand{\AccZsTmpl}{45.1}
+\newcommand{\AccRealCqa}{65.0}
+\newcommand{\AccRealSFix}{40.3}
+\newcommand{\AccRealSFam}{40.9}
+\newcommand{\AccRealSHeld}{39.3}
+\newcommand{\AccRealTmpl}{44.9}
+\newcommand{\AccFixedCqa}{64.9}
+\newcommand{\AccFixedSFix}{48.2}
+\newcommand{\AccFixedSFam}{46.7}
+\newcommand{\AccFixedSHeld}{45.9}
+\newcommand{\AccFixedTmpl}{47.8}
+\newcommand{\AccDivCqa}{65.3}
+\newcommand{\AccDivSFix}{46.1}
+\newcommand{\AccDivSFam}{47.2}
+\newcommand{\AccDivSHeld}{47.3}
+\newcommand{\AccDivTmpl}{46.9}
+\newcommand{\AccTdivCqa}{65.1}
+\newcommand{\AccTdivSFix}{44.3}
+\newcommand{\AccTdivSFam}{45.8}
+\newcommand{\AccTdivSHeld}{45.3}
+\newcommand{\AccTdivTmpl}{50.7}
+\newcommand{\SdRealCqa}{0.4}
+\newcommand{\SdRealSFix}{0.3}
+\newcommand{\SdRealSFam}{0.2}
+\newcommand{\SdRealSHeld}{0.5}
+\newcommand{\SdRealTmpl}{0.3}
+\newcommand{\SdFixedCqa}{0.2}
+\newcommand{\SdFixedSFix}{0.7}
+\newcommand{\SdFixedSFam}{0.5}
+\newcommand{\SdFixedSHeld}{0.5}
+\newcommand{\SdFixedTmpl}{0.1}
+\newcommand{\SdDivCqa}{0.2}
+\newcommand{\SdDivSFix}{0.8}
+\newcommand{\SdDivSFam}{0.3}
+\newcommand{\SdDivSHeld}{0.1}
+\newcommand{\SdDivTmpl}{0.3}
+\newcommand{\SdTdivCqa}{0.4}
+\newcommand{\SdTdivSFix}{0.5}
+\newcommand{\SdTdivSFam}{0.3}
+\newcommand{\SdTdivSHeld}{0.3}
+\newcommand{\SdTdivTmpl}{0.4}
+\newcommand{\DFixedDivCqa}{$+0.4$}
+\newcommand{\CIFixedDivCqa}{$[-0.1, +0.8]$}
+\newcommand{\DFixedDivSFix}{$-2.1$}
+\newcommand{\CIFixedDivSFix}{$[-2.9, -1.3]$}
+\newcommand{\DFixedDivSFam}{$+0.5$}
+\newcommand{\CIFixedDivSFam}{$[-0.5, +1.4]$}
+\newcommand{\DFixedDivSHeld}{$+1.4$}
+\newcommand{\CIFixedDivSHeld}{$[+0.6, +2.2]$}
+\newcommand{\DFixedDivTmpl}{$-0.9$}
+\newcommand{\CIFixedDivTmpl}{$[-2.0, +0.2]$}
+\newcommand{\DRealDivCqa}{$+0.2$}
+\newcommand{\CIRealDivCqa}{$[-0.4, +0.8]$}
+\newcommand{\DRealDivSFix}{$+5.8$}
+\newcommand{\CIRealDivSFix}{$[+4.6, +7.1]$}
+\newcommand{\DRealDivSFam}{$+6.3$}
+\newcommand{\CIRealDivSFam}{$[+4.9, +7.6]$}
+\newcommand{\DRealDivSHeld}{$+8.0$}
+\newcommand{\CIRealDivSHeld}{$[+6.7, +9.3]$}
+\newcommand{\DRealDivTmpl}{$+2.0$}
+\newcommand{\CIRealDivTmpl}{$[+0.3, +3.7]$}
+\newcommand{\DRealFixedCqa}{$-0.2$}
+\newcommand{\CIRealFixedCqa}{$[-0.8, +0.4]$}
+\newcommand{\DRealFixedSFix}{$+7.9$}
+\newcommand{\CIRealFixedSFix}{$[+6.6, +9.3]$}
+\newcommand{\DRealFixedSFam}{$+5.8$}
+\newcommand{\CIRealFixedSFam}{$[+4.5, +7.1]$}
+\newcommand{\DRealFixedSHeld}{$+6.6$}
+\newcommand{\CIRealFixedSHeld}{$[+5.3, +7.9]$}
+\newcommand{\DRealFixedTmpl}{$+2.9$}
+\newcommand{\CIRealFixedTmpl}{$[+1.3, +4.6]$}
+\newcommand{\DDivTdivCqa}{$-0.2$}
+\newcommand{\CIDivTdivCqa}{$[-0.6, +0.2]$}
+\newcommand{\DDivTdivSFix}{$-1.8$}
+\newcommand{\CIDivTdivSFix}{$[-2.7, -0.9]$}
+\newcommand{\DDivTdivSFam}{$-1.4$}
+\newcommand{\CIDivTdivSFam}{$[-2.3, -0.5]$}
+\newcommand{\DDivTdivSHeld}{$-2.1$}
+\newcommand{\CIDivTdivSHeld}{$[-3.0, -1.1]$}
+\newcommand{\DDivTdivTmpl}{$+3.8$}
+\newcommand{\CIDivTdivTmpl}{$[+2.6, +5.0]$}
+\newcommand{\DZsRealCqa}{$-0.2$}
+\newcommand{\CIZsRealCqa}{$[-0.8, +0.4]$}
+\newcommand{\DZsRealSFix}{$+0.6$}
+\newcommand{\CIZsRealSFix}{$[-0.1, +1.2]$}
+\newcommand{\DZsRealSFam}{$+0.1$}
+\newcommand{\CIZsRealSFam}{$[-0.6, +0.7]$}
+\newcommand{\DZsRealSHeld}{$+0.1$}
+\newcommand{\CIZsRealSHeld}{$[-0.6, +0.7]$}
+\newcommand{\DZsRealTmpl}{$-0.2$}
+\newcommand{\CIZsRealTmpl}{$[-1.1, +0.7]$}
+\newcommand{\DZsDivCqa}{$0.0$}
+\newcommand{\CIZsDivCqa}{$[-0.7, +0.8]$}
+\newcommand{\DZsDivSFix}{$+6.4$}
+\newcommand{\CIZsDivSFix}{$[+5.1, +7.6]$}
+\newcommand{\DZsDivSFam}{$+6.4$}
+\newcommand{\CIZsDivSFam}{$[+4.9, +7.9]$}
+\newcommand{\DZsDivSHeld}{$+8.1$}
+\newcommand{\CIZsDivSHeld}{$[+6.7, +9.5]$}
+\newcommand{\DZsDivTmpl}{$+1.9$}
+\newcommand{\CIZsDivTmpl}{$[-0.04, +3.7]$}
+\newcommand{\DropZs}{$-1.5$}
+\newcommand{\DropCIZs}{$[-3.0, -0.04]$}
+\newcommand{\DropReal}{$-1.6$}
+\newcommand{\DropCIReal}{$[-2.9, -0.3]$}
+\newcommand{\DropFixed}{$-0.7$}
+\newcommand{\DropCIFixed}{$[-2.1, +0.6]$}
+\newcommand{\DropDiv}{$+0.2$}
+\newcommand{\DropCIDiv}{$[-1.1, +1.5]$}
+\newcommand{\DropTdiv}{$-0.5$}
+\newcommand{\DropCITdiv}{$[-1.8, +0.8]$}
+\newcommand{\AttrZsDark}{38.2}
+\newcommand{\AttrNDark}{1{,}343}
+\newcommand{\AttrZsMono}{38.7}
+\newcommand{\AttrNMono}{1{,}351}
+\newcommand{\AttrZsWarm}{40.5}
+\newcommand{\AttrNWarm}{807}
+\newcommand{\AttrRealDark}{38.3}
+\newcommand{\AttrRealMono}{39.2}
+\newcommand{\AttrRealWarm}{40.7}
+\newcommand{\AttrFixedDark}{45.2}
+\newcommand{\AttrFixedMono}{45.9}
+\newcommand{\AttrFixedWarm}{48.4}
+\newcommand{\AttrDivDark}{47.0}
+\newcommand{\AttrDivMono}{47.3}
+\newcommand{\AttrDivWarm}{49.0}
+\newcommand{\AttrTdivDark}{44.7}
+\newcommand{\AttrTdivMono}{44.9}
+\newcommand{\AttrTdivWarm}{46.6}
+\newcommand{\GrpZsSFixRead}{70.0}
+\newcommand{\GrpZsSFixArith}{11.2}
+\newcommand{\GrpZsSFamRead}{72.7}
+\newcommand{\GrpZsSFamArith}{10.7}
+\newcommand{\GrpZsSHeldRead}{69.6}
+\newcommand{\GrpZsSHeldArith}{10.7}
+\newcommand{\GrpRealSFixRead}{70.7}
+\newcommand{\GrpRealSFixArith}{11.7}
+\newcommand{\GrpRealSFamRead}{72.6}
+\newcommand{\GrpRealSFamArith}{11.0}
+\newcommand{\GrpRealSHeldRead}{69.4}
+\newcommand{\GrpRealSHeldArith}{10.9}
+\newcommand{\GrpFixedSFixRead}{73.1}
+\newcommand{\GrpFixedSFixArith}{24.8}
+\newcommand{\GrpFixedSFamRead}{73.2}
+\newcommand{\GrpFixedSFamArith}{21.6}
+\newcommand{\GrpFixedSHeldRead}{72.2}
+\newcommand{\GrpFixedSHeldArith}{21.1}
+\newcommand{\GrpDivSFixRead}{73.1}
+\newcommand{\GrpDivSFixArith}{20.6}
+\newcommand{\GrpDivSFamRead}{75.4}
+\newcommand{\GrpDivSFamArith}{20.5}
+\newcommand{\GrpDivSHeldRead}{74.8}
+\newcommand{\GrpDivSHeldArith}{21.4}
+\newcommand{\GrpTdivSFixRead}{73.0}
+\newcommand{\GrpTdivSFixArith}{17.2}
+\newcommand{\GrpTdivSFamRead}{75.0}
+\newcommand{\GrpTdivSFamArith}{18.2}
+\newcommand{\GrpTdivSHeldRead}{74.5}
+\newcommand{\GrpTdivSHeldArith}{17.7}
+\newcommand{\GDFixedDivSHeldRead}{$+2.6$}
+\newcommand{\GCIFixedDivSHeldRead}{$[+1.4, +3.8]$}
+\newcommand{\GDFixedDivSHeldArith}{$+0.3$}
+\newcommand{\GCIFixedDivSHeldArith}{$[-1.0, +1.6]$}
+\newcommand{\GDFixedDivSFamRead}{$+2.2$}
+\newcommand{\GCIFixedDivSFamRead}{$[+1.0, +3.3]$}
+\newcommand{\GDFixedDivSFamArith}{$-1.1$}
+\newcommand{\GCIFixedDivSFamArith}{$[-2.5, +0.3]$}
+\newcommand{\GDRealDivSHeldRead}{$+5.4$}
+\newcommand{\GCIRealDivSHeldRead}{$[+3.7, +7.2]$}
+\newcommand{\GDRealDivSHeldArith}{$+10.5$}
+\newcommand{\GCIRealDivSHeldArith}{$[+8.6, +12.4]$}
+\newcommand{\GDRealDivSFamRead}{$+2.8$}
+\newcommand{\GCIRealDivSFamRead}{$[+1.3, +4.4]$}
+\newcommand{\GDRealDivSFamArith}{$+9.5$}
+\newcommand{\GCIRealDivSFamArith}{$[+7.4, +11.7]$}
+\newcommand{\GDRealFixedSHeldRead}{$+2.8$}
+\newcommand{\GCIRealFixedSHeldRead}{$[+1.2, +4.5]$}
+\newcommand{\GDRealFixedSHeldArith}{$+10.2$}
+\newcommand{\GCIRealFixedSHeldArith}{$[+8.2, +12.2]$}
+\newcommand{\GDRealFixedSFamRead}{$+0.7$}
+\newcommand{\GCIRealFixedSFamRead}{$[-0.9, +2.2]$}
+\newcommand{\GDRealFixedSFamArith}{$+10.6$}
+\newcommand{\GCIRealFixedSFamArith}{$[+8.7, +12.6]$}
+\newcommand{\GDDivTdivSHeldRead}{$-0.4$}
+\newcommand{\GCIDivTdivSHeldRead}{$[-1.4, +0.7]$}
+\newcommand{\GDDivTdivSHeldArith}{$-3.7$}
+\newcommand{\GCIDivTdivSHeldArith}{$[-5.2, -2.1]$}
+\newcommand{\GDDivTdivSFamRead}{$-0.4$}
+\newcommand{\GCIDivTdivSFamRead}{$[-1.3, +0.5]$}
+\newcommand{\GDDivTdivSFamArith}{$-2.3$}
+\newcommand{\GCIDivTdivSFamArith}{$[-3.8, -0.8]$}
+\newcommand{\GDZsRealSHeldRead}{$-0.1$}
+\newcommand{\GCIZsRealSHeldRead}{$[-1.0, +0.7]$}
+\newcommand{\GDZsRealSHeldArith}{$+0.2$}
+\newcommand{\GCIZsRealSHeldArith}{$[-0.7, +1.2]$}
+\newcommand{\GDZsRealSFamRead}{$-0.1$}
+\newcommand{\GCIZsRealSFamRead}{$[-0.9, +0.7]$}
+\newcommand{\GDZsRealSFamArith}{$+0.2$}
+\newcommand{\GCIZsRealSFamArith}{$[-0.8, +1.2]$}
+\newcommand{\GDZsDivSHeldRead}{$+5.3$}
+\newcommand{\GCIZsDivSHeldRead}{$[+3.3, +7.2]$}
+\newcommand{\GDZsDivSHeldArith}{$+10.7$}
+\newcommand{\GCIZsDivSHeldArith}{$[+8.6, +12.8]$}
+\newcommand{\GDZsDivSFamRead}{$+2.7$}
+\newcommand{\GCIZsDivSFamRead}{$[+1.1, +4.3]$}
+\newcommand{\GDZsDivSFamArith}{$+9.8$}
+\newcommand{\GCIZsDivSFamArith}{$[+7.4, +12.1]$}
+\newcommand{\WdZsSFamLlm}{40.8}
+\newcommand{\WdZsSFamTmp}{40.7}
+\newcommand{\WdZsSHeldLlm}{39.3}
+\newcommand{\WdZsSHeldTmp}{39.8}
+\newcommand{\WdDivSFamLlm}{47.2}
+\newcommand{\WdDivSFamTmp}{48.2}
+\newcommand{\WdDivSHeldLlm}{47.3}
+\newcommand{\WdDivSHeldTmp}{47.2}
+\newcommand{\WdTdivSFamLlm}{45.8}
+\newcommand{\WdTdivSFamTmp}{49.7}
+\newcommand{\WdTdivSHeldLlm}{45.3}
+\newcommand{\WdTdivSHeldTmp}{49.4}
+\newcommand{\WDZsSFamWording}{$-0.1$}
+\newcommand{\WCIZsSFamWording}{$[-1.3, +1.0]$}
+\newcommand{\WDDivSFamWording}{$+1.0$}
+\newcommand{\WCIDivSFamWording}{$[0.0, +2.0]$}
+\newcommand{\WDTdivSFamWording}{$+3.9$}
+\newcommand{\WCITdivSFamWording}{$[+2.7, +5.1]$}
+\newcommand{\WDDivTdivSFamTmp}{$+1.5$}
+\newcommand{\WCIDivTdivSFamTmp}{$[+0.7, +2.3]$}
+\newcommand{\WDZsSHeldWording}{$+0.5$}
+\newcommand{\WCIZsSHeldWording}{$[-0.7, +1.8]$}
+\newcommand{\WDDivSHeldWording}{$-0.1$}
+\newcommand{\WCIDivSHeldWording}{$[-1.2, +1.0]$}
+\newcommand{\WDTdivSHeldWording}{$+4.2$}
+\newcommand{\WCITdivSHeldWording}{$[+3.0, +5.3]$}
+\newcommand{\WDDivTdivSHeldTmp}{$+2.2$}
+\newcommand{\WCIDivTdivSHeldTmp}{$[+1.4, +3.0]$}
+\newcommand{\WordCostMin}{1.4}
+\newcommand{\WordCostMax}{2.1}
+\newcommand{\CqaBZsAll}{65.2}
+\newcommand{\CqaBZsHuman}{44.5}
+\newcommand{\CqaBZsAug}{86.0}
+\newcommand{\CqaBZsBar}{66.8}
+\newcommand{\CqaBRealAll}{65.0}
+\newcommand{\CqaBRealHuman}{44.3}
+\newcommand{\CqaBRealAug}{85.7}
+\newcommand{\CqaBRealBar}{66.8}
+\newcommand{\CqaBFixedAll}{64.9}
+\newcommand{\CqaBFixedHuman}{43.8}
+\newcommand{\CqaBFixedAug}{85.9}
+\newcommand{\CqaBFixedBar}{67.0}
+\newcommand{\CqaBDivAll}{65.3}
+\newcommand{\CqaBDivHuman}{44.5}
+\newcommand{\CqaBDivAug}{86.1}
+\newcommand{\CqaBDivBar}{67.2}
+\newcommand{\CqaBTdivAll}{65.1}
+\newcommand{\CqaBTdivHuman}{44.1}
+\newcommand{\CqaBTdivAug}{86.1}
+\newcommand{\CqaBTdivBar}{67.0}
+\newcommand{\LRGrid}{$5\times10^{-5}$, $1\times10^{-4}$, $2\times10^{-4}$ and $4\times10^{-4}$}
+\newcommand{\LRScores}{52.0, 52.5, 53.6 and 54.1}
+\newcommand{\LRChosen}{$4\times10^{-4}$}
+\newcommand{\ExDivWins}{35}
+\newcommand{\ExRankWins}{10}
+\newcommand{\ExFixedWins}{31}
+\newcommand{\ExAllWrong}{1{,}101}
+\newcommand{\ExAllWrongArithPct}{79}
+\newcommand{\RealFirstLoss}{0.10}
+\newcommand{\SynFirstLoss}{0.65}
+\newcommand{\FirstLossRuns}{12}
+\newcommand{\GpuHours}{10}
+\newcommand{\OwnDropFixed}{$-2.3$}
+\newcommand{\OwnDropCIFixed}{$[-3.9, -0.8]$}
+\newcommand{\OwnDropDiv}{$+0.2$}
+\newcommand{\OwnDropCIDiv}{$[-1.1, +1.5]$}
+\newcommand{\OwnDropDiff}{$+2.5$}
+\newcommand{\OwnDropCIDiff}{$[+0.9, +4.1]$}
+\newcommand{\OwnDropFamFixed}{$-1.6$}
+\newcommand{\OwnDropCIFamFixed}{$[-3.0, -0.1]$}
+\newcommand{\DropDiffRealDiv}{$+1.7$}
+\newcommand{\DropDiffCIRealDiv}{$[+0.2, +3.3]$}
+\newcommand{\DropDiffFixedDiv}{$+0.9$}
+\newcommand{\DropDiffCIFixedDiv}{$[-0.3, +2.1]$}
+\newcommand{\IntReadArith}{$+2.3$}
+\newcommand{\IntReadArithCI}{$[+0.5, +4.0]$}
+\newcommand{\ACDark}{$+1.7$}
+\newcommand{\ACCIDark}{$[+0.6, +2.9]$}
+\newcommand{\ACMono}{$+1.4$}
+\newcommand{\ACCIMono}{$[+0.1, +2.6]$}
+\newcommand{\ACWarm}{$+0.6$}
+\newcommand{\ACCIWarm}{$[-1.1, +2.3]$}
+\newcommand{\MainSeedsCI}{$[+0.3, +2.5]$}
+\newcommand{\MainBonfCI}{$[+0.1, +2.7]$}
+\newcommand{\CqaHumanMin}{43.8}
+\newcommand{\CqaHumanMax}{44.5}
+\newcommand{\CqaAugMin}{85.7}
+\newcommand{\CqaAugMax}{86.1}
+\newcommand{\CqaBarMin}{66.8}
+\newcommand{\CqaBarMax}{67.2}
+\newcommand{\ZsCqaFullRes}{66.4}
+\newcommand{\FullRes}{2{,}048}
+\newcommand{\RatioTimesMore}{7}
+\newcommand{\TitleOverlapPct}{42}
+\newcommand{\CatOverlapPct}{17}
+\newcommand{\SynUsedTables}{1{,}951}
+\newcommand{\RangePct}{7}
+\newcommand{\MultiPromptPct}{35}
+\newcommand{\PSeedsZs}{1}
+\newcommand{\PAccZsCqa}{65.3}
+\newcommand{\PAccZsSFix}{39.8}
+\newcommand{\PAccZsSFam}{40.6}
+\newcommand{\PAccZsSHeld}{39.3}
+\newcommand{\PAccZsTmpl}{45.1}
+\newcommand{\PSeedsDiv}{3}
+\newcommand{\PAccDivCqa}{65.4}
+\newcommand{\PAccDivSFix}{46.3}
+\newcommand{\PAccDivSFam}{47.1}
+\newcommand{\PAccDivSHeld}{47.4}
+\newcommand{\PAccDivTmpl}{47.2}
+\newcommand{\PSeedsVis}{1}
+\newcommand{\PAccVisCqa}{64.4}
+\newcommand{\PAccVisSFix}{50.3}
+\newcommand{\PAccVisSFam}{51.1}
+\newcommand{\PAccVisSHeld}{51.2}
+\newcommand{\PAccVisTmpl}{51.6}
+\newcommand{\PSeedsCot}{1}
+\newcommand{\PAccCotCqa}{65.2}
+\newcommand{\PAccCotSFix}{69.2}
+\newcommand{\PAccCotSFam}{70.5}
+\newcommand{\PAccCotSHeld}{70.2}
+\newcommand{\PAccCotTmpl}{60.2}
+\newcommand{\PSeedsVisCot}{3}
+\newcommand{\PAccVisCotCqa}{65.1}
+\newcommand{\PAccVisCotSFix}{73.0}
+\newcommand{\PAccVisCotSFam}{73.7}
+\newcommand{\PAccVisCotSHeld}{73.0}
+\newcommand{\PAccVisCotTmpl}{60.8}
+\newcommand{\PSeedsCotCalc}{1}
+\newcommand{\PAccCotCalcCqa}{65.2}
+\newcommand{\PAccCotCalcSFix}{77.9}
+\newcommand{\PAccCotCalcSFam}{79.0}
+\newcommand{\PAccCotCalcSHeld}{78.7}
+\newcommand{\PAccCotCalcTmpl}{63.6}
+\newcommand{\PSeedsVisCotCalc}{3}
+\newcommand{\PAccVisCotCalcCqa}{65.1}
+\newcommand{\PAccVisCotCalcSFix}{82.4}
+\newcommand{\PAccVisCotCalcSFam}{83.1}
+\newcommand{\PAccVisCotCalcSHeld}{82.3}
+\newcommand{\PAccVisCotCalcTmpl}{65.6}
+\newcommand{\PSeedsCotQ}{1}
+\newcommand{\PAccCotQCqa}{65.0}
+\newcommand{\PAccCotQSFix}{68.2}
+\newcommand{\PAccCotQSFam}{69.2}
+\newcommand{\PAccCotQSHeld}{68.5}
+\newcommand{\PAccCotQTmpl}{59.6}
+\newcommand{\PGrpZsRead}{79.6}
+\newcommand{\PGrpZsRank}{41.2}
+\newcommand{\PGrpZsArith}{10.8}
+\newcommand{\PGrpDivRead}{85.6}
+\newcommand{\PGrpDivRank}{44.7}
+\newcommand{\PGrpDivArith}{21.5}
+\newcommand{\PGrpVisRead}{88.6}
+\newcommand{\PGrpVisRank}{50.5}
+\newcommand{\PGrpVisArith}{25.4}
+\newcommand{\PGrpCotRead}{84.6}
+\newcommand{\PGrpCotRank}{47.0}
+\newcommand{\PGrpCotArith}{66.0}
+\newcommand{\PGrpVisCotRead}{87.4}
+\newcommand{\PGrpVisCotRank}{48.5}
+\newcommand{\PGrpVisCotArith}{69.0}
+\newcommand{\PGrpCotCalcRead}{84.6}
+\newcommand{\PGrpCotCalcRank}{47.0}
+\newcommand{\PGrpCotCalcArith}{82.3}
+\newcommand{\PGrpVisCotCalcRead}{87.4}
+\newcommand{\PGrpVisCotCalcRank}{48.5}
+\newcommand{\PGrpVisCotCalcArith}{87.0}
+\newcommand{\PGrpCotQRead}{84.2}
+\newcommand{\PGrpCotQRank}{40.1}
+\newcommand{\PGrpCotQArith}{64.6}
+\newcommand{\PDVisDivCqa}{$-1.1$}
+\newcommand{\PCIVisDivCqa}{$[-2.1, 0.0]$}
+\newcommand{\PDVisDivSFix}{$+4.0$}
+\newcommand{\PCIVisDivSFix}{$[+2.7, +5.2]$}
+\newcommand{\PDVisDivSFam}{$+4.1$}
+\newcommand{\PCIVisDivSFam}{$[+2.8, +5.3]$}
+\newcommand{\PDVisDivSHeld}{$+3.8$}
+\newcommand{\PCIVisDivSHeld}{$[+2.5, +5.2]$}
+\newcommand{\PDVisDivTmpl}{$+4.4$}
+\newcommand{\PCIVisDivTmpl}{$[+2.8, +6.0]$}
+\newcommand{\PDVisZsCqa}{$-1.0$}
+\newcommand{\PCIVisZsCqa}{$[-2.1, +0.2]$}
+\newcommand{\PDVisZsSFix}{$+10.5$}
+\newcommand{\PCIVisZsSFix}{$[+8.9, +12.1]$}
+\newcommand{\PDVisZsSFam}{$+10.6$}
+\newcommand{\PCIVisZsSFam}{$[+8.9, +12.3]$}
+\newcommand{\PDVisZsSHeld}{$+11.9$}
+\newcommand{\PCIVisZsSHeld}{$[+10.3, +13.6]$}
+\newcommand{\PDVisZsTmpl}{$+6.5$}
+\newcommand{\PCIVisZsTmpl}{$[+4.6, +8.2]$}
+\newcommand{\PDVisDivSHeldRead}{$+3.0$}
+\newcommand{\PCIVisDivSHeldRead}{$[+1.4, +4.7]$}
+\newcommand{\PDVisDivSHeldRank}{$+5.9$}
+\newcommand{\PCIVisDivSHeldRank}{$[+1.7, +10.1]$}
+\newcommand{\PDVisDivSHeldArith}{$+3.9$}
+\newcommand{\PCIVisDivSHeldArith}{$[+1.9, +5.9]$}
+\newcommand{\PDCotDivCqa}{$-0.2$}
+\newcommand{\PCICotDivCqa}{$[-1.0, +0.6]$}
+\newcommand{\PDCotDivSFix}{$+22.9$}
+\newcommand{\PCICotDivSFix}{$[+21.3, +24.4]$}
+\newcommand{\PDCotDivSFam}{$+23.4$}
+\newcommand{\PCICotDivSFam}{$[+21.6, +25.2]$}
+\newcommand{\PDCotDivSHeld}{$+22.8$}
+\newcommand{\PCICotDivSHeld}{$[+21.2, +24.5]$}
+\newcommand{\PDCotDivTmpl}{$+13.0$}
+\newcommand{\PCICotDivTmpl}{$[+10.8, +15.1]$}
+\newcommand{\PDCotZsCqa}{$-0.1$}
+\newcommand{\PCICotZsCqa}{$[-1.0, +0.8]$}
+\newcommand{\PDCotZsSFix}{$+29.4$}
+\newcommand{\PCICotZsSFix}{$[+27.4, +31.4]$}
+\newcommand{\PDCotZsSFam}{$+29.9$}
+\newcommand{\PCICotZsSFam}{$[+27.9, +31.9]$}
+\newcommand{\PDCotZsSHeld}{$+30.9$}
+\newcommand{\PCICotZsSHeld}{$[+29.0, +32.9]$}
+\newcommand{\PDCotZsTmpl}{$+15.1$}
+\newcommand{\PCICotZsTmpl}{$[+12.6, +17.4]$}
+\newcommand{\PDCotDivSHeldRead}{$-1.0$}
+\newcommand{\PCICotDivSHeldRead}{$[-2.5, +0.6]$}
+\newcommand{\PDCotDivSHeldRank}{$+2.3$}
+\newcommand{\PCICotDivSHeldRank}{$[-3.2, +7.8]$}
+\newcommand{\PDCotDivSHeldArith}{$+44.5$}
+\newcommand{\PCICotDivSHeldArith}{$[+41.8, +47.2]$}
+\newcommand{\PDVisCotDivCqa}{$-0.3$}
+\newcommand{\PCIVisCotDivCqa}{$[-1.1, +0.5]$}
+\newcommand{\PDVisCotDivSFix}{$+26.6$}
+\newcommand{\PCIVisCotDivSFix}{$[+25.2, +28.1]$}
+\newcommand{\PDVisCotDivSFam}{$+26.7$}
+\newcommand{\PCIVisCotDivSFam}{$[+25.1, +28.1]$}
+\newcommand{\PDVisCotDivSHeld}{$+25.6$}
+\newcommand{\PCIVisCotDivSHeld}{$[+24.1, +27.1]$}
+\newcommand{\PCISVisCotDivSHeld}{$[+23.8, +27.5]$}
+\newcommand{\PDVisCotDivTmpl}{$+13.5$}
+\newcommand{\PCIVisCotDivTmpl}{$[+11.5, +15.5]$}
+\newcommand{\PDVisCotZsCqa}{$-0.2$}
+\newcommand{\PCIVisCotZsCqa}{$[-1.2, +0.7]$}
+\newcommand{\PDVisCotZsSFix}{$+33.2$}
+\newcommand{\PCIVisCotZsSFix}{$[+31.4, +35.0]$}
+\newcommand{\PDVisCotZsSFam}{$+33.2$}
+\newcommand{\PCIVisCotZsSFam}{$[+31.5, +34.8]$}
+\newcommand{\PDVisCotZsSHeld}{$+33.7$}
+\newcommand{\PCIVisCotZsSHeld}{$[+32.0, +35.4]$}
+\newcommand{\PCISVisCotZsSHeld}{$[+31.8, +35.6]$}
+\newcommand{\PDVisCotZsTmpl}{$+15.6$}
+\newcommand{\PCIVisCotZsTmpl}{$[+13.6, +17.7]$}
+\newcommand{\PDVisCotCotCqa}{$-0.1$}
+\newcommand{\PCIVisCotCotCqa}{$[-1.1, +0.7]$}
+\newcommand{\PDVisCotCotSFix}{$+3.8$}
+\newcommand{\PCIVisCotCotSFix}{$[+2.5, +5.1]$}
+\newcommand{\PDVisCotCotSFam}{$+3.3$}
+\newcommand{\PCIVisCotCotSFam}{$[+2.0, +4.6]$}
+\newcommand{\PDVisCotCotSHeld}{$+2.8$}
+\newcommand{\PCIVisCotCotSHeld}{$[+1.5, +4.1]$}
+\newcommand{\PDVisCotCotTmpl}{$+0.6$}
+\newcommand{\PCIVisCotCotTmpl}{$[-1.1, +2.2]$}
+\newcommand{\PDVisCotVisCqa}{$+0.7$}
+\newcommand{\PCIVisCotVisCqa}{$[-0.2, +1.7]$}
+\newcommand{\PDVisCotVisSFix}{$+22.7$}
+\newcommand{\PCIVisCotVisSFix}{$[+21.1, +24.2]$}
+\newcommand{\PDVisCotVisSFam}{$+22.6$}
+\newcommand{\PCIVisCotVisSFam}{$[+21.0, +24.2]$}
+\newcommand{\PDVisCotVisSHeld}{$+21.8$}
+\newcommand{\PCIVisCotVisSHeld}{$[+20.1, +23.5]$}
+\newcommand{\PDVisCotVisTmpl}{$+9.2$}
+\newcommand{\PCIVisCotVisTmpl}{$[+7.3, +11.0]$}
+\newcommand{\PDVisCotCotQCqa}{$+0.1$}
+\newcommand{\PCIVisCotCotQCqa}{$[-0.8, +1.0]$}
+\newcommand{\PDVisCotCotQSFix}{$+4.8$}
+\newcommand{\PCIVisCotCotQSFix}{$[+3.5, +6.0]$}
+\newcommand{\PDVisCotCotQSFam}{$+4.5$}
+\newcommand{\PCIVisCotCotQSFam}{$[+3.3, +5.8]$}
+\newcommand{\PDVisCotCotQSHeld}{$+4.5$}
+\newcommand{\PCIVisCotCotQSHeld}{$[+3.3, +5.7]$}
+\newcommand{\PDVisCotCotQTmpl}{$+1.2$}
+\newcommand{\PCIVisCotCotQTmpl}{$[-0.4, +2.8]$}
+\newcommand{\PDVisCotDivSHeldRead}{$+1.9$}
+\newcommand{\PCIVisCotDivSHeldRead}{$[+0.4, +3.4]$}
+\newcommand{\PDVisCotDivSHeldRank}{$+3.8$}
+\newcommand{\PCIVisCotDivSHeldRank}{$[-1.2, +9.0]$}
+\newcommand{\PDVisCotDivSHeldArith}{$+47.6$}
+\newcommand{\PCIVisCotDivSHeldArith}{$[+45.2, +49.9]$}
+\newcommand{\PDVisCotCotSHeldRead}{$+2.8$}
+\newcommand{\PCIVisCotCotSHeldRead}{$[+1.1, +4.5]$}
+\newcommand{\PDVisCotCotSHeldRank}{$+1.6$}
+\newcommand{\PCIVisCotCotSHeldRank}{$[-1.7, +5.0]$}
+\newcommand{\PDVisCotCotSHeldArith}{$+3.1$}
+\newcommand{\PCIVisCotCotSHeldArith}{$[+1.2, +4.9]$}
+\newcommand{\PDVisCotCotQSHeldRead}{$+3.2$}
+\newcommand{\PCIVisCotCotQSHeldRead}{$[+1.6, +4.9]$}
+\newcommand{\PDVisCotCotQSHeldRank}{$+8.4$}
+\newcommand{\PCIVisCotCotQSHeldRank}{$[+4.6, +12.2]$}
+\newcommand{\PDVisCotCotQSHeldArith}{$+4.5$}
+\newcommand{\PCIVisCotCotQSHeldArith}{$[+2.7, +6.3]$}
+\newcommand{\PDCotCalcDivCqa}{$-0.2$}
+\newcommand{\PCICotCalcDivCqa}{$[-1.0, +0.6]$}
+\newcommand{\PDCotCalcDivSFix}{$+31.5$}
+\newcommand{\PCICotCalcDivSFix}{$[+29.8, +33.2]$}
+\newcommand{\PDCotCalcDivSFam}{$+32.0$}
+\newcommand{\PCICotCalcDivSFam}{$[+30.1, +33.8]$}
+\newcommand{\PDCotCalcDivSHeld}{$+31.3$}
+\newcommand{\PCICotCalcDivSHeld}{$[+29.4, +33.1]$}
+\newcommand{\PDCotCalcDivTmpl}{$+16.4$}
+\newcommand{\PCICotCalcDivTmpl}{$[+14.2, +18.6]$}
+\newcommand{\PDCotCalcZsCqa}{$-0.1$}
+\newcommand{\PCICotCalcZsCqa}{$[-1.0, +0.8]$}
+\newcommand{\PDCotCalcZsSFix}{$+38.0$}
+\newcommand{\PCICotCalcZsSFix}{$[+36.0, +40.1]$}
+\newcommand{\PDCotCalcZsSFam}{$+38.5$}
+\newcommand{\PCICotCalcZsSFam}{$[+36.3, +40.6]$}
+\newcommand{\PDCotCalcZsSHeld}{$+39.3$}
+\newcommand{\PCICotCalcZsSHeld}{$[+37.3, +41.4]$}
+\newcommand{\PDCotCalcZsTmpl}{$+18.5$}
+\newcommand{\PCICotCalcZsTmpl}{$[+16.0, +20.9]$}
+\newcommand{\PDCotCalcDivSHeldRead}{$-1.0$}
+\newcommand{\PCICotCalcDivSHeldRead}{$[-2.5, +0.6]$}
+\newcommand{\PDCotCalcDivSHeldRank}{$+2.3$}
+\newcommand{\PCICotCalcDivSHeldRank}{$[-3.2, +7.8]$}
+\newcommand{\PDCotCalcDivSHeldArith}{$+60.9$}
+\newcommand{\PCICotCalcDivSHeldArith}{$[+57.9, +63.8]$}
+\newcommand{\PDVisCotCalcDivCqa}{$-0.3$}
+\newcommand{\PCIVisCotCalcDivCqa}{$[-1.1, +0.5]$}
+\newcommand{\PDVisCotCalcDivSFix}{$+36.0$}
+\newcommand{\PCIVisCotCalcDivSFix}{$[+34.5, +37.6]$}
+\newcommand{\PDVisCotCalcDivSFam}{$+36.1$}
+\newcommand{\PCIVisCotCalcDivSFam}{$[+34.6, +37.6]$}
+\newcommand{\PDVisCotCalcDivSHeld}{$+34.9$}
+\newcommand{\PCIVisCotCalcDivSHeld}{$[+33.3, +36.5]$}
+\newcommand{\PCISVisCotCalcDivSHeld}{$[+33.0, +36.9]$}
+\newcommand{\PDVisCotCalcDivTmpl}{$+18.4$}
+\newcommand{\PCIVisCotCalcDivTmpl}{$[+16.3, +20.5]$}
+\newcommand{\PDVisCotCalcZsCqa}{$-0.2$}
+\newcommand{\PCIVisCotCalcZsCqa}{$[-1.2, +0.7]$}
+\newcommand{\PDVisCotCalcZsSFix}{$+42.6$}
+\newcommand{\PCIVisCotCalcZsSFix}{$[+40.8, +44.4]$}
+\newcommand{\PDVisCotCalcZsSFam}{$+42.6$}
+\newcommand{\PCIVisCotCalcZsSFam}{$[+40.9, +44.3]$}
+\newcommand{\PDVisCotCalcZsSHeld}{$+43.0$}
+\newcommand{\PCIVisCotCalcZsSHeld}{$[+41.2, +44.7]$}
+\newcommand{\PCISVisCotCalcZsSHeld}{$[+40.9, +44.9]$}
+\newcommand{\PDVisCotCalcZsTmpl}{$+20.5$}
+\newcommand{\PCIVisCotCalcZsTmpl}{$[+18.3, +22.6]$}
+\newcommand{\PDVisCotCalcCotCalcCqa}{$-0.1$}
+\newcommand{\PCIVisCotCalcCotCalcCqa}{$[-1.1, +0.7]$}
+\newcommand{\PDVisCotCalcCotCalcSFix}{$+4.5$}
+\newcommand{\PCIVisCotCalcCotCalcSFix}{$[+3.3, +5.8]$}
+\newcommand{\PDVisCotCalcCotCalcSFam}{$+4.1$}
+\newcommand{\PCIVisCotCalcCotCalcSFam}{$[+2.8, +5.4]$}
+\newcommand{\PDVisCotCalcCotCalcSHeld}{$+3.6$}
+\newcommand{\PCIVisCotCalcCotCalcSHeld}{$[+2.4, +4.9]$}
+\newcommand{\PDVisCotCalcCotCalcTmpl}{$+2.0$}
+\newcommand{\PCIVisCotCalcCotCalcTmpl}{$[+0.4, +3.7]$}
+\newcommand{\PDVisCotCalcDivSHeldRead}{$+1.9$}
+\newcommand{\PCIVisCotCalcDivSHeldRead}{$[+0.4, +3.4]$}
+\newcommand{\PDVisCotCalcDivSHeldRank}{$+3.8$}
+\newcommand{\PCIVisCotCalcDivSHeldRank}{$[-1.2, +9.0]$}
+\newcommand{\PDVisCotCalcDivSHeldArith}{$+65.6$}
+\newcommand{\PCIVisCotCalcDivSHeldArith}{$[+63.0, +68.0]$}
+\newcommand{\PDCotQDivCqa}{$-0.4$}
+\newcommand{\PCICotQDivCqa}{$[-1.2, +0.3]$}
+\newcommand{\PDCotQDivSFix}{$+21.9$}
+\newcommand{\PCICotQDivSFix}{$[+20.2, +23.5]$}
+\newcommand{\PDCotQDivSFam}{$+22.1$}
+\newcommand{\PCICotQDivSFam}{$[+20.4, +23.9]$}
+\newcommand{\PDCotQDivSHeld}{$+21.1$}
+\newcommand{\PCICotQDivSHeld}{$[+19.4, +22.8]$}
+\newcommand{\PDCotQDivTmpl}{$+12.3$}
+\newcommand{\PCICotQDivTmpl}{$[+10.2, +14.4]$}
+\newcommand{\PDCotQZsCqa}{$-0.3$}
+\newcommand{\PCICotQZsCqa}{$[-1.3, +0.6]$}
+\newcommand{\PDCotQZsSFix}{$+28.4$}
+\newcommand{\PCICotQZsSFix}{$[+26.4, +30.4]$}
+\newcommand{\PDCotQZsSFam}{$+28.7$}
+\newcommand{\PCICotQZsSFam}{$[+26.6, +30.7]$}
+\newcommand{\PDCotQZsSHeld}{$+29.2$}
+\newcommand{\PCICotQZsSHeld}{$[+27.2, +31.1]$}
+\newcommand{\PDCotQZsTmpl}{$+14.4$}
+\newcommand{\PCICotQZsTmpl}{$[+12.1, +16.6]$}
+\newcommand{\PDCotQCotCqa}{$-0.2$}
+\newcommand{\PCICotQCotCqa}{$[-1.0, +0.5]$}
+\newcommand{\PDCotQCotSFix}{$-1.0$}
+\newcommand{\PCICotQCotSFix}{$[-1.9, -0.03]$}
+\newcommand{\PDCotQCotSFam}{$-1.3$}
+\newcommand{\PCICotQCotSFam}{$[-2.3, -0.3]$}
+\newcommand{\PDCotQCotSHeld}{$-1.7$}
+\newcommand{\PCICotQCotSHeld}{$[-2.7, -0.8]$}
+\newcommand{\PDCotQCotTmpl}{$-0.6$}
+\newcommand{\PCICotQCotTmpl}{$[-1.8, +0.6]$}
+\newcommand{\PDCotQDivSHeldRead}{$-1.4$}
+\newcommand{\PCICotQDivSHeldRead}{$[-2.7, -0.03]$}
+\newcommand{\PDCotQDivSHeldRank}{$-4.6$}
+\newcommand{\PCICotQDivSHeldRank}{$[-9.8, +0.7]$}
+\newcommand{\PDCotQDivSHeldArith}{$+43.1$}
+\newcommand{\PCICotQDivSHeldArith}{$[+40.3, +45.7]$}
+\newcommand{\PCalcGainCotCalc}{$+8.4$}
+\newcommand{\PCalcCICotCalc}{$[+7.5, +9.4]$}
+\newcommand{\PCalcFixedCotCalc}{255}
+\newcommand{\PCalcBrokenCotCalc}{14}
+\newcommand{\PCalcGainVisCotCalc}{$+9.3$}
+\newcommand{\PCalcCIVisCotCalc}{$[+8.4, +10.0]$}
+\newcommand{\PCalcFixedVisCotCalc}{279}
+\newcommand{\PCalcBrokenVisCotCalc}{14}
+\newcommand{\PRebDivCqaOrig}{65.2}
+\newcommand{\PRebDivCqaNew}{65.6}
+\newcommand{\PRebDivCqaSame}{94}
+\newcommand{\PRebDivSFixOrig}{45.7}
+\newcommand{\PRebDivSFixNew}{46.0}
+\newcommand{\PRebDivSFixSame}{85}
+\newcommand{\PRebDivSFamOrig}{46.8}
+\newcommand{\PRebDivSFamNew}{46.9}
+\newcommand{\PRebDivSFamSame}{86}
+\newcommand{\PRebDivSHeldOrig}{47.2}
+\newcommand{\PRebDivSHeldNew}{47.4}
+\newcommand{\PRebDivSHeldSame}{86}
+\newcommand{\PRebDivTmplOrig}{46.6}
+\newcommand{\PRebDivTmplNew}{47.0}
+\newcommand{\PRebDivTmplSame}{92}
+\newcommand{\PRebZsCqaOrig}{65.2}
+\newcommand{\PRebZsCqaNew}{65.3}
+\newcommand{\PRebZsCqaSame}{94}
+\newcommand{\PRebZsSFixOrig}{39.7}
+\newcommand{\PRebZsSFixNew}{39.8}
+\newcommand{\PRebZsSFixSame}{90}
+\newcommand{\PRebZsSFamOrig}{40.8}
+\newcommand{\PRebZsSFamNew}{40.6}
+\newcommand{\PRebZsSFamSame}{90}
+\newcommand{\PRebZsSHeldOrig}{39.3}
+\newcommand{\PRebZsSHeldNew}{39.3}
+\newcommand{\PRebZsSHeldSame}{90}
+\newcommand{\PRebZsTmplOrig}{45.1}
+\newcommand{\PRebZsTmplNew}{45.1}
+\newcommand{\PRebZsTmplSame}{93}
+\newcommand{\PRebMaxDiff}{0.5}
+\newcommand{\PWorkedCot}{99.6}
+\newcommand{\PWorkedOtherCot}{0.5}
+\newcommand{\PErrCotMisread}{17}
+\newcommand{\PErrCCotMisread}{83}
+\newcommand{\PErrCotWrongvalues}{35}
+\newcommand{\PErrCCotWrongvalues}{173}
+\newcommand{\PErrCotArithslip}{46}
+\newcommand{\PErrCCotArithslip}{230}
+\newcommand{\PErrCotOther}{2}
+\newcommand{\PErrCCotOther}{11}
+\newcommand{\PErrCotNoworked}{1}
+\newcommand{\PErrCCotNoworked}{4}
+\newcommand{\PErrNCot}{501}
+\newcommand{\PWorkedVisCot}{99.6}
+\newcommand{\PWorkedOtherVisCot}{0.5}
+\newcommand{\PErrVisCotMisread}{11}
+\newcommand{\PErrCVisCotMisread}{50}
+\newcommand{\PErrVisCotWrongvalues}{27}
+\newcommand{\PErrCVisCotWrongvalues}{123}
+\newcommand{\PErrVisCotArithslip}{59}
+\newcommand{\PErrCVisCotArithslip}{269}
+\newcommand{\PErrVisCotOther}{2}
+\newcommand{\PErrCVisCotOther}{8}
+\newcommand{\PErrVisCotNoworked}{1}
+\newcommand{\PErrCVisCotNoworked}{5}
+\newcommand{\PErrNVisCot}{456}
+\newcommand{\PWorkedCotQ}{99.6}
+\newcommand{\PWorkedOtherCotQ}{0.7}
+\newcommand{\PErrCotQMisread}{16}
+\newcommand{\PErrCCotQMisread}{83}
+\newcommand{\PErrCotQWrongvalues}{36}
+\newcommand{\PErrCCotQWrongvalues}{189}
+\newcommand{\PErrCotQArithslip}{45}
+\newcommand{\PErrCCotQArithslip}{236}
+\newcommand{\PErrCotQOther}{2}
+\newcommand{\PErrCCotQOther}{8}
+\newcommand{\PErrCotQNoworked}{1}
+\newcommand{\PErrCCotQNoworked}{6}
+\newcommand{\PErrNCotQ}{522}
+\newcommand{\PVisM}{2.9}
+\newcommand{\PVisTotalM}{11.6}
+\newcommand{\PWorkedTargets}{4{,}709}
+\newcommand{\PWorkedTargetsPct}{63}
+\newcommand{\PRunMinutes}{41--84}
+\newcommand{\PGpuHours}{13}
+\newcommand{\UDFixedDivCqa}{0.4}
+\newcommand{\UDFixedDivSFix}{2.1}
+\newcommand{\UDFixedDivSFam}{0.5}
+\newcommand{\UDFixedDivSHeld}{1.4}
+\newcommand{\UDFixedDivTmpl}{0.9}
+\newcommand{\UDRealDivCqa}{0.2}
+\newcommand{\UDRealDivSFix}{5.8}
+\newcommand{\UDRealDivSFam}{6.3}
+\newcommand{\UDRealDivSHeld}{8.0}
+\newcommand{\UDRealDivTmpl}{2.0}
+\newcommand{\UDRealFixedCqa}{0.2}
+\newcommand{\UDRealFixedSFix}{7.9}
+\newcommand{\UDRealFixedSFam}{5.8}
+\newcommand{\UDRealFixedSHeld}{6.6}
+\newcommand{\UDRealFixedTmpl}{2.9}
+\newcommand{\UDDivTdivCqa}{0.2}
+\newcommand{\UDDivTdivSFix}{1.8}
+\newcommand{\UDDivTdivSFam}{1.4}
+\newcommand{\UDDivTdivSHeld}{2.1}
+\newcommand{\UDDivTdivTmpl}{3.8}
+\newcommand{\UDZsRealCqa}{0.2}
+\newcommand{\UDZsRealSFix}{0.6}
+\newcommand{\UDZsRealSFam}{0.1}
+\newcommand{\UDZsRealSHeld}{0.1}
+\newcommand{\UDZsRealTmpl}{0.2}
+\newcommand{\UDZsDivSFix}{6.4}
+\newcommand{\UDZsDivSFam}{6.4}
+\newcommand{\UDZsDivSHeld}{8.1}
+\newcommand{\UDZsDivTmpl}{1.9}
+\newcommand{\UDropZs}{1.5}
+\newcommand{\UDropReal}{1.6}
+\newcommand{\UDropFixed}{0.7}
+\newcommand{\UDropDiv}{0.2}
+\newcommand{\UDropTdiv}{0.5}
+\newcommand{\UGDFixedDivSHeldRead}{2.6}
+\newcommand{\UGDFixedDivSHeldArith}{0.3}
+\newcommand{\UGDFixedDivSFamRead}{2.2}
+\newcommand{\UGDFixedDivSFamArith}{1.1}
+\newcommand{\UGDRealDivSHeldRead}{5.4}
+\newcommand{\UGDRealDivSHeldArith}{10.5}
+\newcommand{\UGDRealDivSFamRead}{2.8}
+\newcommand{\UGDRealDivSFamArith}{9.5}
+\newcommand{\UGDRealFixedSHeldRead}{2.8}
+\newcommand{\UGDRealFixedSHeldArith}{10.2}
+\newcommand{\UGDRealFixedSFamRead}{0.7}
+\newcommand{\UGDRealFixedSFamArith}{10.6}
+\newcommand{\UGDDivTdivSHeldRead}{0.4}
+\newcommand{\UGDDivTdivSHeldArith}{3.7}
+\newcommand{\UGDDivTdivSFamRead}{0.4}
+\newcommand{\UGDDivTdivSFamArith}{2.3}
+\newcommand{\UGDZsRealSHeldRead}{0.1}
+\newcommand{\UGDZsRealSHeldArith}{0.2}
+\newcommand{\UGDZsRealSFamRead}{0.1}
+\newcommand{\UGDZsRealSFamArith}{0.2}
+\newcommand{\UGDZsDivSHeldRead}{5.3}
+\newcommand{\UGDZsDivSHeldArith}{10.7}
+\newcommand{\UGDZsDivSFamRead}{2.7}
+\newcommand{\UGDZsDivSFamArith}{9.8}
+\newcommand{\UWDZsSFamWording}{0.1}
+\newcommand{\UWDDivSFamWording}{1.0}
+\newcommand{\UWDTdivSFamWording}{3.9}
+\newcommand{\UWDDivTdivSFamTmp}{1.5}
+\newcommand{\UWDZsSHeldWording}{0.5}
+\newcommand{\UWDDivSHeldWording}{0.1}
+\newcommand{\UWDTdivSHeldWording}{4.2}
+\newcommand{\UWDDivTdivSHeldTmp}{2.2}
+\newcommand{\UOwnDropFixed}{2.3}
+\newcommand{\UOwnDropDiv}{0.2}
+\newcommand{\UOwnDropDiff}{2.5}
+\newcommand{\UOwnDropFamFixed}{1.6}
+\newcommand{\UDropDiffRealDiv}{1.7}
+\newcommand{\UDropDiffFixedDiv}{0.9}
+\newcommand{\UIntReadArith}{2.3}
+\newcommand{\UACDark}{1.7}
+\newcommand{\UACMono}{1.4}
+\newcommand{\UACWarm}{0.6}
+\newcommand{\UPDVisDivCqa}{1.1}
+\newcommand{\UPDVisDivSFix}{4.0}
+\newcommand{\UPDVisDivSFam}{4.1}
+\newcommand{\UPDVisDivSHeld}{3.8}
+\newcommand{\UPDVisDivTmpl}{4.4}
+\newcommand{\UPDVisZsCqa}{1.0}
+\newcommand{\UPDVisZsSFix}{10.5}
+\newcommand{\UPDVisZsSFam}{10.6}
+\newcommand{\UPDVisZsSHeld}{11.9}
+\newcommand{\UPDVisZsTmpl}{6.5}
+\newcommand{\UPDVisDivSHeldRead}{3.0}
+\newcommand{\UPDVisDivSHeldRank}{5.9}
+\newcommand{\UPDVisDivSHeldArith}{3.9}
+\newcommand{\UPDCotDivCqa}{0.2}
+\newcommand{\UPDCotDivSFix}{22.9}
+\newcommand{\UPDCotDivSFam}{23.4}
+\newcommand{\UPDCotDivSHeld}{22.8}
+\newcommand{\UPDCotDivTmpl}{13.0}
+\newcommand{\UPDCotZsCqa}{0.1}
+\newcommand{\UPDCotZsSFix}{29.4}
+\newcommand{\UPDCotZsSFam}{29.9}
+\newcommand{\UPDCotZsSHeld}{30.9}
+\newcommand{\UPDCotZsTmpl}{15.1}
+\newcommand{\UPDCotDivSHeldRead}{1.0}
+\newcommand{\UPDCotDivSHeldRank}{2.3}
+\newcommand{\UPDCotDivSHeldArith}{44.5}
+\newcommand{\UPDVisCotDivCqa}{0.3}
+\newcommand{\UPDVisCotDivSFix}{26.6}
+\newcommand{\UPDVisCotDivSFam}{26.7}
+\newcommand{\UPDVisCotDivSHeld}{25.6}
+\newcommand{\UPDVisCotDivTmpl}{13.5}
+\newcommand{\UPDVisCotZsCqa}{0.2}
+\newcommand{\UPDVisCotZsSFix}{33.2}
+\newcommand{\UPDVisCotZsSFam}{33.2}
+\newcommand{\UPDVisCotZsSHeld}{33.7}
+\newcommand{\UPDVisCotZsTmpl}{15.6}
+\newcommand{\UPDVisCotCotCqa}{0.1}
+\newcommand{\UPDVisCotCotSFix}{3.8}
+\newcommand{\UPDVisCotCotSFam}{3.3}
+\newcommand{\UPDVisCotCotSHeld}{2.8}
+\newcommand{\UPDVisCotCotTmpl}{0.6}
+\newcommand{\UPDVisCotVisCqa}{0.7}
+\newcommand{\UPDVisCotVisSFix}{22.7}
+\newcommand{\UPDVisCotVisSFam}{22.6}
+\newcommand{\UPDVisCotVisSHeld}{21.8}
+\newcommand{\UPDVisCotVisTmpl}{9.2}
+\newcommand{\UPDVisCotCotQCqa}{0.1}
+\newcommand{\UPDVisCotCotQSFix}{4.8}
+\newcommand{\UPDVisCotCotQSFam}{4.5}
+\newcommand{\UPDVisCotCotQSHeld}{4.5}
+\newcommand{\UPDVisCotCotQTmpl}{1.2}
+\newcommand{\UPDVisCotDivSHeldRead}{1.9}
+\newcommand{\UPDVisCotDivSHeldRank}{3.8}
+\newcommand{\UPDVisCotDivSHeldArith}{47.6}
+\newcommand{\UPDVisCotCotSHeldRead}{2.8}
+\newcommand{\UPDVisCotCotSHeldRank}{1.6}
+\newcommand{\UPDVisCotCotSHeldArith}{3.1}
+\newcommand{\UPDVisCotCotQSHeldRead}{3.2}
+\newcommand{\UPDVisCotCotQSHeldRank}{8.4}
+\newcommand{\UPDVisCotCotQSHeldArith}{4.5}
+\newcommand{\UPDCotCalcDivCqa}{0.2}
+\newcommand{\UPDCotCalcDivSFix}{31.5}
+\newcommand{\UPDCotCalcDivSFam}{32.0}
+\newcommand{\UPDCotCalcDivSHeld}{31.3}
+\newcommand{\UPDCotCalcDivTmpl}{16.4}
+\newcommand{\UPDCotCalcZsCqa}{0.1}
+\newcommand{\UPDCotCalcZsSFix}{38.0}
+\newcommand{\UPDCotCalcZsSFam}{38.5}
+\newcommand{\UPDCotCalcZsSHeld}{39.3}
+\newcommand{\UPDCotCalcZsTmpl}{18.5}
+\newcommand{\UPDCotCalcDivSHeldRead}{1.0}
+\newcommand{\UPDCotCalcDivSHeldRank}{2.3}
+\newcommand{\UPDCotCalcDivSHeldArith}{60.9}
+\newcommand{\UPDVisCotCalcDivCqa}{0.3}
+\newcommand{\UPDVisCotCalcDivSFix}{36.0}
+\newcommand{\UPDVisCotCalcDivSFam}{36.1}
+\newcommand{\UPDVisCotCalcDivSHeld}{34.9}
+\newcommand{\UPDVisCotCalcDivTmpl}{18.4}
+\newcommand{\UPDVisCotCalcZsCqa}{0.2}
+\newcommand{\UPDVisCotCalcZsSFix}{42.6}
+\newcommand{\UPDVisCotCalcZsSFam}{42.6}
+\newcommand{\UPDVisCotCalcZsSHeld}{43.0}
+\newcommand{\UPDVisCotCalcZsTmpl}{20.5}
+\newcommand{\UPDVisCotCalcCotCalcCqa}{0.1}
+\newcommand{\UPDVisCotCalcCotCalcSFix}{4.5}
+\newcommand{\UPDVisCotCalcCotCalcSFam}{4.1}
+\newcommand{\UPDVisCotCalcCotCalcSHeld}{3.6}
+\newcommand{\UPDVisCotCalcCotCalcTmpl}{2.0}
+\newcommand{\UPDVisCotCalcDivSHeldRead}{1.9}
+\newcommand{\UPDVisCotCalcDivSHeldRank}{3.8}
+\newcommand{\UPDVisCotCalcDivSHeldArith}{65.6}
+\newcommand{\UPDCotQDivCqa}{0.4}
+\newcommand{\UPDCotQDivSFix}{21.9}
+\newcommand{\UPDCotQDivSFam}{22.1}
+\newcommand{\UPDCotQDivSHeld}{21.1}
+\newcommand{\UPDCotQDivTmpl}{12.3}
+\newcommand{\UPDCotQZsCqa}{0.3}
+\newcommand{\UPDCotQZsSFix}{28.4}
+\newcommand{\UPDCotQZsSFam}{28.7}
+\newcommand{\UPDCotQZsSHeld}{29.2}
+\newcommand{\UPDCotQZsTmpl}{14.4}
+\newcommand{\UPDCotQCotCqa}{0.2}
+\newcommand{\UPDCotQCotSFix}{1.0}
+\newcommand{\UPDCotQCotSFam}{1.3}
+\newcommand{\UPDCotQCotSHeld}{1.7}
+\newcommand{\UPDCotQCotTmpl}{0.6}
+\newcommand{\UPDCotQDivSHeldRead}{1.4}
+\newcommand{\UPDCotQDivSHeldRank}{4.6}
+\newcommand{\UPDCotQDivSHeldArith}{43.1}
+\newcommand{\UPCalcGainCotCalc}{8.4}
+\newcommand{\UPCalcGainVisCotCalc}{9.3}

@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Planned contrasts: difference in accuracy (points) between two conditions, with paired bootstrap 95\% confidence intervals over charts (5,000 resamples). Intervals that exclude zero are in bold.}
+\label{tab:contrasts}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lccccc}
+\toprule
+Contrast & ChartQA test & Syn.\ fixed styles & Syn.\ familiar diverse & Syn.\ held-out styles & Template-only gen. \\
+\midrule
+Real only $\rightarrow$ +Fixed styles & $-0.2$ {\scriptsize$[-0.8, +0.4]$} & {\bfseries\boldmath $+7.9$ {\scriptsize$[+6.6, +9.3]$}} & {\bfseries\boldmath $+5.8$ {\scriptsize$[+4.5, +7.1]$}} & {\bfseries\boldmath $+6.6$ {\scriptsize$[+5.3, +7.9]$}} & {\bfseries\boldmath $+2.9$ {\scriptsize$[+1.3, +4.6]$}} \\
+Real only $\rightarrow$ +Diverse styles & $+0.2$ {\scriptsize$[-0.4, +0.8]$} & {\bfseries\boldmath $+5.8$ {\scriptsize$[+4.6, +7.1]$}} & {\bfseries\boldmath $+6.3$ {\scriptsize$[+4.9, +7.6]$}} & {\bfseries\boldmath $+8.0$ {\scriptsize$[+6.7, +9.3]$}} & {\bfseries\boldmath $+2.0$ {\scriptsize$[+0.3, +3.7]$}} \\
++Fixed styles $\rightarrow$ +Diverse styles & $+0.4$ {\scriptsize$[-0.1, +0.8]$} & {\bfseries\boldmath $-2.1$ {\scriptsize$[-2.9, -1.3]$}} & $+0.5$ {\scriptsize$[-0.5, +1.4]$} & {\bfseries\boldmath $+1.4$ {\scriptsize$[+0.6, +2.2]$}} & $-0.9$ {\scriptsize$[-2.0, +0.2]$} \\
++Diverse styles $\rightarrow$ +Template wording & $-0.2$ {\scriptsize$[-0.6, +0.2]$} & {\bfseries\boldmath $-1.8$ {\scriptsize$[-2.7, -0.9]$}} & {\bfseries\boldmath $-1.4$ {\scriptsize$[-2.3, -0.5]$}} & {\bfseries\boldmath $-2.1$ {\scriptsize$[-3.0, -1.1]$}} & {\bfseries\boldmath $+3.8$ {\scriptsize$[+2.6, +5.0]$}} \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,18 @@
+{
+ "run": "cot_s0",
+ "cond": "diverse",
+ "seed": 0,
+ "n_real": 7500,
+ "n_syn": 7500,
+ "steps": 937,
+ "batch": 16,
+ "lr": 0.0004,
+ "res": 1024,
+ "rank": 16,
+ "trainable_M": 8.68,
+ "vision_M": 0.0,
+ "vis": false,
+ "cot": true,
+ "n_worked": 4709,
+ "minutes": 43.6
+}

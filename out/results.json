@@ -1,0 +1,235 @@
+{
+ "env": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.18.0",
+  "gpu": "Tesla T4",
+  "batch": 16
+ },
+ "chartqa_test": {
+  "n": 2500,
+  "origin_counts": {
+   "human": 1250,
+   "augmented": 1250
+  },
+  "chart_type_counts": {
+   "v_bar": 1154,
+   "h_bar": 773,
+   "line": 401,
+   "pie": 172
+  }
+ },
+ "chartqa_SmolVLM-500M-Instruct": {
+  "overall": 66.64,
+  "n": 2500,
+  "origin_augmented": 87.12,
+  "origin_human": 46.16,
+  "bar_subset": 68.34,
+  "bar_subset_n": 1927,
+  "bar_augmented": 87.28,
+  "bar_human": 43.1,
+  "type_h_bar": 62.48,
+  "type_line": 66.08,
+  "type_pie": 48.84,
+  "type_v_bar": 72.27,
+  "seconds": 1740.5,
+  "peak_mem_gb": 8.0
+ },
+ "synthetic_style_experiment": {
+  "default": {
+   "overall": 86.0,
+   "n": 600,
+   "q_compare": 82.67,
+   "q_lookup": 90.0,
+   "q_max": 93.33,
+   "q_min": 78.0
+  },
+  "diverse": {
+   "overall": 87.5,
+   "n": 600,
+   "q_compare": 82.0,
+   "q_lookup": 87.33,
+   "q_max": 93.33,
+   "q_min": 87.33,
+   "orientation": {
+    "h": [
+     89.3,
+     300
+    ],
+    "v": [
+     85.7,
+     300
+    ]
+   },
+   "dark": {
+    "False": [
+     87.5,
+     600
+    ]
+   },
+   "font": {
+    "DejaVu Sans": [
+     89.3,
+     140
+    ],
+    "DejaVu Serif": [
+     86.9,
+     176
+    ],
+    "Liberation Sans": [
+     86.2,
+     160
+    ],
+    "Liberation Serif": [
+     87.9,
+     124
+    ]
+   },
+   "label_pos": {
+    "inside": [
+     87.5,
+     296
+    ],
+    "outside": [
+     87.5,
+     304
+    ]
+   },
+   "multicolor": {
+    "False": [
+     87.3,
+     316
+    ],
+    "True": [
+     87.7,
+     284
+    ]
+   },
+   "grid": {
+    "False": [
+     89.7,
+     292
+    ],
+    "True": [
+     85.4,
+     308
+    ]
+   }
+  },
+  "n_tables": 150,
+  "model": "SmolVLM-500M-Instruct",
+  "heldout": {
+   "overall": 85.17,
+   "n": 600,
+   "q_compare": 84.0,
+   "q_lookup": 86.0,
+   "q_max": 86.67,
+   "q_min": 84.0,
+   "orientation": {
+    "h": [
+     87.9,
+     264
+    ],
+    "v": [
+     83.0,
+     336
+    ]
+   },
+   "dark": {
+    "False": [
+     85.6,
+     368
+    ],
+    "True": [
+     84.5,
+     232
+    ]
+   },
+   "font": {
+    "DejaVu Sans": [
+     87.5,
+     48
+    ],
+    "DejaVu Sans Mono": [
+     87.5,
+     280
+    ],
+    "DejaVu Serif": [
+     84.5,
+     84
+    ],
+    "Liberation Sans": [
+     77.3,
+     88
+    ],
+    "Liberation Serif": [
+     85.0,
+     100
+    ]
+   },
+   "palette": {
+    "grey_accent": [
+     75.0,
+     32
+    ],
+    "navy": [
+     85.0,
+     80
+    ],
+    "pastel": [
+     77.5,
+     40
+    ],
+    "tab_blue": [
+     93.8,
+     32
+    ],
+    "tableau": [
+     90.2,
+     92
+    ],
+    "teal": [
+     88.3,
+     60
+    ],
+    "viridis": [
+     81.7,
+     60
+    ],
+    "warm": [
+     84.8,
+     204
+    ]
+   },
+   "label_pos": {
+    "inside": [
+     86.1,
+     296
+    ],
+    "outside": [
+     84.2,
+     304
+    ]
+   },
+   "multicolor": {
+    "False": [
+     88.3,
+     264
+    ],
+    "True": [
+     82.7,
+     336
+    ]
+   },
+   "grid": {
+    "False": [
+     85.9,
+     312
+    ],
+    "True": [
+     84.4,
+     288
+    ]
+   }
+  }
+ }
+}

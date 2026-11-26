@@ -1,0 +1,130 @@
+{
+ "annotated_charts_per_split": {
+  "train": 18317,
+  "test": 1509,
+  "val": 1056
+ },
+ "qa_per_split": {
+  "train": 28299,
+  "test": 2500,
+  "val": 1920
+ },
+ "unique_charts_per_split": {
+  "test": 1509,
+  "train": 18317,
+  "val": 1056
+ },
+ "qa_by_split_and_charttype": {
+  "test": {
+   "v_bar": 1154,
+   "h_bar": 773,
+   "line": 401,
+   "pie": 172
+  },
+  "train": {
+   "v_bar": 14839,
+   "h_bar": 8554,
+   "line": 3691,
+   "pie": 1215
+  },
+  "val": {
+   "v_bar": 847,
+   "h_bar": 626,
+   "line": 327,
+   "pie": 120
+  }
+ },
+ "bar_qa_per_split": {
+  "test": 1927,
+  "train": 23393,
+  "val": 1473
+ },
+ "bar_charts_per_split": {
+  "test": 1220,
+  "train": 15581,
+  "val": 837
+ },
+ "bar_qa_by_split_and_origin": {
+  "test": {
+   "augmented": 1101,
+   "human": 826
+  },
+  "train": {
+   "augmented": 18645,
+   "human": 4748
+  },
+  "val": {
+   "augmented": 819,
+   "human": 654
+  }
+ },
+ "qa_by_split_and_origin": {
+  "test": {
+   "human": 1250,
+   "augmented": 1250
+  },
+  "train": {
+   "augmented": 20901,
+   "human": 7398
+  },
+  "val": {
+   "human": 960,
+   "augmented": 960
+  }
+ },
+ "test_image_size_sample": {
+  "n": 250,
+  "median_wh": [
+   800,
+   557
+  ],
+  "min_wh": [
+   200,
+   306
+  ],
+  "max_wh": [
+   858,
+   1646
+  ]
+ },
+ "hf_storage_bytes": {
+  ".gitattributes": 2307,
+  "ChartQA Dataset.zip": 875370872,
+  "README.md": 2121,
+  "data/test-00000-of-00001.parquet": 68916402,
+  "data/train-00000-of-00003.parquet": 219074332,
+  "data/train-00001-of-00003.parquet": 313907067,
+  "data/train-00002-of-00003.parquet": 321464759,
+  "data/val-00000-of-00001.parquet": 50238778
+ },
+ "processor_longest_edge_2048": {
+  "input_image_wh": [
+   800,
+   557
+  ],
+  "pixel_values_shape": [
+   1,
+   13,
+   3,
+   512,
+   512
+  ],
+  "image_tokens": 832,
+  "input_ids_len": 875
+ },
+ "processor_longest_edge_1024": {
+  "input_image_wh": [
+   800,
+   557
+  ],
+  "pixel_values_shape": [
+   1,
+   5,
+   3,
+   512,
+   512
+  ],
+  "image_tokens": 320,
+  "input_ids_len": 346
+ }
+}

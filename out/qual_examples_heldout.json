@@ -1,0 +1,322 @@
+[
+ {
+  "image": "/content/syn_heldout/00000.png",
+  "qtype": "lookup",
+  "question": "What is the value for Television?",
+  "answer": "27.2",
+  "pred": "27.2",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00000.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Television",
+  "pred": "TelevisioNewspapers",
+  "correct": false
+ },
+ {
+  "image": "/content/syn_heldout/00000.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Video",
+  "pred": "Video",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00000.png",
+  "qtype": "compare",
+  "question": "Which is greater, Newspapers or Email?",
+  "answer": "Newspapers",
+  "pred": "Newspapers",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00001.png",
+  "qtype": "lookup",
+  "question": "What is the value for Radio?",
+  "answer": "20.2",
+  "pred": "20.2",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00001.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Radio",
+  "pred": "Radio",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00001.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Television",
+  "pred": "Televisions",
+  "correct": false
+ },
+ {
+  "image": "/content/syn_heldout/00001.png",
+  "qtype": "compare",
+  "question": "Which is greater, Newspapers or Forums?",
+  "answer": "Newspapers",
+  "pred": "Newspapers",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00002.png",
+  "qtype": "lookup",
+  "question": "What is the value for Email?",
+  "answer": "37",
+  "pred": "37",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00002.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Television",
+  "pred": "Television",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00002.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Radio",
+  "pred": "Radio",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00002.png",
+  "qtype": "compare",
+  "question": "Which is greater, Television or Email?",
+  "answer": "Television",
+  "pred": "Television",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00003.png",
+  "qtype": "lookup",
+  "question": "What is the value for Forums?",
+  "answer": "45",
+  "pred": "45",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00003.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Newspapers",
+  "pred": "Newspapers",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00003.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Podcasts",
+  "pred": "Podcasts",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00003.png",
+  "qtype": "compare",
+  "question": "Which is greater, Podcasts or Forums?",
+  "answer": "Forums",
+  "pred": "Forums",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00004.png",
+  "qtype": "lookup",
+  "question": "What is the value for Greece?",
+  "answer": "16.9",
+  "pred": "16.9",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00004.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Kenya",
+  "pred": "Kenya",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00004.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Greece",
+  "pred": "Greece",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00004.png",
+  "qtype": "compare",
+  "question": "Which is greater, Vietnam or Peru?",
+  "answer": "Vietnam",
+  "pred": "Vietnam",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00005.png",
+  "qtype": "lookup",
+  "question": "What is the value for Bananas?",
+  "answer": "20.1",
+  "pred": "20.1",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00005.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Bananas",
+  "pred": "Bananas",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00005.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Melons",
+  "pred": "Melons",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00005.png",
+  "qtype": "compare",
+  "question": "Which is greater, Peaches or Plums?",
+  "answer": "Plums",
+  "pred": "Peaches",
+  "correct": false
+ },
+ {
+  "image": "/content/syn_heldout/00006.png",
+  "qtype": "lookup",
+  "question": "What is the value for Video?",
+  "answer": "28.8",
+  "pred": "28.8",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00006.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Video",
+  "pred": "Video",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00006.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Newspapers",
+  "pred": "Newspapers",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00006.png",
+  "qtype": "compare",
+  "question": "Which is greater, Video or Podcasts?",
+  "answer": "Video",
+  "pred": "Video",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00007.png",
+  "qtype": "lookup",
+  "question": "What is the value for Health?",
+  "answer": "17",
+  "pred": "17",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00007.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Housing",
+  "pred": "Housing",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00007.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Health",
+  "pred": "Health",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00007.png",
+  "qtype": "compare",
+  "question": "Which is greater, Health or Mining?",
+  "answer": "Mining",
+  "pred": "Mining",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00008.png",
+  "qtype": "lookup",
+  "question": "What is the value for Mangoes?",
+  "answer": "9.4",
+  "pred": "9.4",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00008.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Pears",
+  "pred": "Pears",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00008.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Oranges",
+  "pred": "Oranges",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00008.png",
+  "qtype": "compare",
+  "question": "Which is greater, Mangoes or Oranges?",
+  "answer": "Mangoes",
+  "pred": "Oranges",
+  "correct": false
+ },
+ {
+  "image": "/content/syn_heldout/00009.png",
+  "qtype": "lookup",
+  "question": "What is the value for Turkey?",
+  "answer": "52",
+  "pred": "52",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00009.png",
+  "qtype": "max",
+  "question": "Which category has the highest value?",
+  "answer": "Peru",
+  "pred": "Peru",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00009.png",
+  "qtype": "min",
+  "question": "Which category has the lowest value?",
+  "answer": "Brazil",
+  "pred": "Brazil",
+  "correct": true
+ },
+ {
+  "image": "/content/syn_heldout/00009.png",
+  "qtype": "compare",
+  "question": "Which is greater, Finland or Japan?",
+  "answer": "Finland",
+  "pred": "Japan",
+  "correct": false
+ }
+]

@@ -1,0 +1,19 @@
+Built with Llama.
+
+- llm_data/ and the synthetic tables and questions derived from it (also inside results*/results_eval.zip)
+  were generated with Llama-3.1-8B-Instruct (ungated copy unsloth/Llama-3.1-8B-Instruct). Llama 3.1 is
+  licensed under the Llama 3.1 Community License, Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+  License: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE
+  Use is subject to the Llama 3.1 Acceptable Use Policy.
+
+- adapter.zip is a LoRA adapter for HuggingFaceTB/SmolVLM-500M-Instruct (Apache License 2.0), trained on
+  data that includes Llama 3.1 outputs. As the Llama 3.1 license requires for models trained on its
+  outputs, we name it "Llama-ChartStyle-SmolVLM-500M-LoRA".
+
+- ChartQA (Masry et al., Findings of ACL 2022; Hugging Face ahmed-masry/ChartQA) is downloaded at run
+  time; its chart images are not included here. The prediction files inside results*/results_eval.zip
+  and out/chartqa_test_preds_*.csv contain ChartQA questions and gold answers next to our predictions;
+  these annotations remain under the ChartQA dataset's license.
+
+- report/cvpr.sty, report/cvpr_eso.sty, report/eso-pic.sty and report/ieee.bst come from the CVPR 2017
+  author kit / CTAN and keep their original terms.

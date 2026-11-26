@@ -1,0 +1,606 @@
+[
+ {
+  "name": "data_build",
+  "script": "data_build.py",
+  "env": {
+   "TEMPLATE_TEST": "1"
+  }
+ },
+ {
+  "name": "pilot",
+  "script": "train_smol.py",
+  "env": {
+   "COND": "diverse",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "MAX_STEPS": "40",
+   "RUN": "pilot",
+   "CKPT": "1000"
+  }
+ },
+ {
+  "name": "eval_zeroshot",
+  "script": "eval_smol.py",
+  "env": {
+   "TAG": "zeroshot",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse,chartqa_val,syn_val_diverse"
+  }
+ },
+ {
+  "name": "eval_zs_r1024_val",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "TAG": "zeroshot_r1024",
+   "RES": "1024",
+   "SETS": "chartqa_val,syn_val_diverse"
+  }
+ },
+ {
+  "name": "eval_zs_tmpl_fix",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "TAG": "zeroshot",
+   "SETS": "tmpl_test_diverse"
+  }
+ },
+ {
+  "name": "eval_zs1024",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "zeroshot_r1024",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "eval_zs1024_tq",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "zeroshot_r1024_tq",
+   "QFIELD": "q_template",
+   "SETS": "syn_test_diverse,syn_test_heldout",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "lr1024_5e-5",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "diverse",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "MAX_STEPS": "300",
+   "CKPT": "1000",
+   "LR": "5e-5",
+   "RUN": "lr1024_5e-5"
+  }
+ },
+ {
+  "name": "eval_lr1024_5e-5",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "lr1024_5e-5",
+   "ADAPTER": "/content/ckpt/lr1024_5e-5/final",
+   "SETS": "chartqa_val,syn_val_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "lr1024_1e-4",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "diverse",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "MAX_STEPS": "300",
+   "CKPT": "1000",
+   "LR": "1e-4",
+   "RUN": "lr1024_1e-4"
+  }
+ },
+ {
+  "name": "eval_lr1024_1e-4",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "lr1024_1e-4",
+   "ADAPTER": "/content/ckpt/lr1024_1e-4/final",
+   "SETS": "chartqa_val,syn_val_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "lr1024_2e-4",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "diverse",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "MAX_STEPS": "300",
+   "CKPT": "1000",
+   "LR": "2e-4",
+   "RUN": "lr1024_2e-4"
+  }
+ },
+ {
+  "name": "eval_lr1024_2e-4",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "lr1024_2e-4",
+   "ADAPTER": "/content/ckpt/lr1024_2e-4/final",
+   "SETS": "chartqa_val,syn_val_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "lr1024_4e-4",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "diverse",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "MAX_STEPS": "300",
+   "CKPT": "1000",
+   "LR": "4e-4",
+   "RUN": "lr1024_4e-4"
+  }
+ },
+ {
+  "name": "eval_lr1024_4e-4",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "lr1024_4e-4",
+   "ADAPTER": "/content/ckpt/lr1024_4e-4/final",
+   "SETS": "chartqa_val,syn_val_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "choose_lr",
+  "script": "choose_lr.py",
+  "env": {}
+ },
+ {
+  "name": "real_s0",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "real",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "real_s0",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_real_s0",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "real_s0",
+   "ADAPTER": "/content/ckpt/real_s0/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "fixed_s0",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "fixed",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "fixed_s0",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_fixed_s0",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "fixed_s0",
+   "ADAPTER": "/content/ckpt/fixed_s0/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "diverse_s0",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "diverse",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "diverse_s0",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_diverse_s0",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "diverse_s0",
+   "ADAPTER": "/content/ckpt/diverse_s0/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "tdiverse_s0",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "tdiverse",
+   "SEED": "0",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "tdiverse_s0",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_tdiverse_s0",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "tdiverse_s0",
+   "ADAPTER": "/content/ckpt/tdiverse_s0/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "real_s1",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "real",
+   "SEED": "1",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "real_s1",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_real_s1",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "real_s1",
+   "ADAPTER": "/content/ckpt/real_s1/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "fixed_s1",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "fixed",
+   "SEED": "1",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "fixed_s1",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_fixed_s1",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "fixed_s1",
+   "ADAPTER": "/content/ckpt/fixed_s1/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "diverse_s1",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "diverse",
+   "SEED": "1",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "diverse_s1",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_diverse_s1",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "diverse_s1",
+   "ADAPTER": "/content/ckpt/diverse_s1/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "tdiverse_s1",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "tdiverse",
+   "SEED": "1",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "tdiverse_s1",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_tdiverse_s1",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "tdiverse_s1",
+   "ADAPTER": "/content/ckpt/tdiverse_s1/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "real_s2",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "real",
+   "SEED": "2",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "real_s2",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_real_s2",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "real_s2",
+   "ADAPTER": "/content/ckpt/real_s2/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "fixed_s2",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "fixed",
+   "SEED": "2",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "fixed_s2",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_fixed_s2",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "fixed_s2",
+   "ADAPTER": "/content/ckpt/fixed_s2/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "diverse_s2",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "diverse",
+   "SEED": "2",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "diverse_s2",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_diverse_s2",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "diverse_s2",
+   "ADAPTER": "/content/ckpt/diverse_s2/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "tdiverse_s2",
+  "script": "train_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "COND": "tdiverse",
+   "SEED": "2",
+   "N_REAL": "7500",
+   "N_SYN": "7500",
+   "LR": "auto",
+   "RUN": "tdiverse_s2",
+   "CKPT": "200"
+  }
+ },
+ {
+  "name": "eval_tdiverse_s2",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "TAG": "tdiverse_s2",
+   "ADAPTER": "/content/ckpt/tdiverse_s2/final",
+   "SETS": "chartqa_test,syn_test_fixed,syn_test_diverse,syn_test_heldout,tmpl_test_diverse",
+   "BATCH": "48"
+  }
+ },
+ {
+  "name": "fetch_examples",
+  "script": "_fetch_examples.py",
+  "env": {}
+ },
+ {
+  "name": "collect_adapters",
+  "script": "_collect.py",
+  "env": {}
+ },
+ {
+  "name": "eval_tq_diverse_s0",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "BATCH": "48",
+   "TAG": "tq_diverse_s0",
+   "ADAPTER": "/content/ckpt/diverse_s0/final",
+   "QFIELD": "q_template",
+   "SETS": "syn_test_diverse,syn_test_heldout"
+  }
+ },
+ {
+  "name": "eval_tq_diverse_s1",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "BATCH": "48",
+   "TAG": "tq_diverse_s1",
+   "ADAPTER": "/content/ckpt/diverse_s1/final",
+   "QFIELD": "q_template",
+   "SETS": "syn_test_diverse,syn_test_heldout"
+  }
+ },
+ {
+  "name": "eval_tq_diverse_s2",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "BATCH": "48",
+   "TAG": "tq_diverse_s2",
+   "ADAPTER": "/content/ckpt/diverse_s2/final",
+   "QFIELD": "q_template",
+   "SETS": "syn_test_diverse,syn_test_heldout"
+  }
+ },
+ {
+  "name": "eval_tq_tdiverse_s0",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "BATCH": "48",
+   "TAG": "tq_tdiverse_s0",
+   "ADAPTER": "/content/ckpt/tdiverse_s0/final",
+   "QFIELD": "q_template",
+   "SETS": "syn_test_diverse,syn_test_heldout"
+  }
+ },
+ {
+  "name": "eval_tq_tdiverse_s1",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "BATCH": "48",
+   "TAG": "tq_tdiverse_s1",
+   "ADAPTER": "/content/ckpt/tdiverse_s1/final",
+   "QFIELD": "q_template",
+   "SETS": "syn_test_diverse,syn_test_heldout"
+  }
+ },
+ {
+  "name": "eval_tq_tdiverse_s2",
+  "script": "eval_smol.py",
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+   "RES": "1024",
+   "BATCH": "48",
+   "TAG": "tq_tdiverse_s2",
+   "ADAPTER": "/content/ckpt/tdiverse_s2/final",
+   "QFIELD": "q_template",
+   "SETS": "syn_test_diverse,syn_test_heldout"
+  }
+ },
+ {
+  "name": "demo_test",
+  "script": "_demo_test.py",
+  "env": {}
+ }
+]

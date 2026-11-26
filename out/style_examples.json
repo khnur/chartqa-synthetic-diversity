@@ -1,0 +1,141 @@
+{
+ "table": {
+  "pool": "platforms",
+  "title": "Ad spending by channel",
+  "categories": [
+   "Magazines",
+   "Email",
+   "Podcasts",
+   "Video",
+   "Forums",
+   "Newspapers",
+   "Television"
+  ],
+  "values": [
+   13.4,
+   91.9,
+   63.2,
+   41.8,
+   50.7,
+   83.2,
+   34.0
+  ],
+  "kind": "pct"
+ },
+ "styles": [
+  {
+   "orientation": "v",
+   "palette": "tab_blue",
+   "multicolor": false,
+   "font": "DejaVu Sans",
+   "font_size": 11,
+   "bar_width": 0.8,
+   "grid": false,
+   "background": "white",
+   "dark": false,
+   "label_pos": "outside",
+   "sort": null,
+   "spines": "all",
+   "figsize": [
+    6.4,
+    4.8
+   ],
+   "title": true
+  },
+  {
+   "orientation": "h",
+   "palette": "warm",
+   "multicolor": false,
+   "font": "Liberation Sans",
+   "font_size": 9,
+   "bar_width": 0.65,
+   "grid": false,
+   "background": "#1e1e1e",
+   "dark": true,
+   "label_pos": "outside",
+   "sort": "asc",
+   "spines": "all",
+   "figsize": [
+    5.0,
+    5.0
+   ],
+   "title": false
+  },
+  {
+   "orientation": "v",
+   "palette": "grey_accent",
+   "multicolor": true,
+   "font": "Liberation Sans",
+   "font_size": 9,
+   "bar_width": 0.35,
+   "grid": false,
+   "background": "#fbf7ef",
+   "dark": false,
+   "label_pos": "outside",
+   "sort": null,
+   "spines": "all",
+   "figsize": [
+    6.4,
+    4.8
+   ],
+   "title": true
+  },
+  {
+   "orientation": "h",
+   "palette": "grey_accent",
+   "multicolor": true,
+   "font": "Liberation Serif",
+   "font_size": 12,
+   "bar_width": 0.5,
+   "grid": true,
+   "background": "#f4f4f4",
+   "dark": false,
+   "label_pos": "inside",
+   "sort": "desc",
+   "spines": "all",
+   "figsize": [
+    6.4,
+    4.8
+   ],
+   "title": true
+  },
+  {
+   "orientation": "h",
+   "palette": "teal",
+   "multicolor": true,
+   "font": "DejaVu Serif",
+   "font_size": 13,
+   "bar_width": 0.5,
+   "grid": true,
+   "background": "#eef3f8",
+   "dark": false,
+   "label_pos": "inside",
+   "sort": "asc",
+   "spines": "none",
+   "figsize": [
+    5.0,
+    5.0
+   ],
+   "title": true
+  },
+  {
+   "orientation": "h",
+   "palette": "navy",
+   "multicolor": true,
+   "font": "Liberation Sans",
+   "font_size": 10,
+   "bar_width": 0.8,
+   "grid": true,
+   "background": "#eef3f8",
+   "dark": false,
+   "label_pos": "outside",
+   "sort": null,
+   "spines": "left_bottom",
+   "figsize": [
+    6.4,
+    4.8
+   ],
+   "title": true
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+\subsection{What the remaining arithmetic errors are}
+Worked calculations make errors visible: the model writes the values it read and the arithmetic it did, so each wrong answer can be checked against the chart's table. We classify every missed held-out arithmetic question by the values in the model's worked calculation (Table~\ref{tab:errors}): a \emph{misread} uses a value that is not in the table (beyond a 1\% tolerance), \emph{wrong values} uses only values from the table but not the ones the question needs (another bar or series), and an \emph{arithmetic slip} uses exactly the values needed but computes wrongly.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Control} & \multicolumn{2}{c}{Combined} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Error type & per run & \% & per run & \% \\
+\midrule
+Misread (value not in chart) & \PErrCCotQMisread & \PErrCotQMisread & \PErrCVisCotMisread & \PErrVisCotMisread \\
+Wrong values (other bar) & \PErrCCotQWrongvalues & \PErrCotQWrongvalues & \PErrCVisCotWrongvalues & \PErrVisCotWrongvalues \\
+Arithmetic slip & \PErrCCotQArithslip & \PErrCotQArithslip & \PErrCVisCotArithslip & \PErrVisCotArithslip \\
+Other & \PErrCCotQOther & \PErrCotQOther & \PErrCVisCotOther & \PErrVisCotOther \\
+No worked calculation & \PErrCCotQNoworked & \PErrCotQNoworked & \PErrCVisCotNoworked & \PErrVisCotNoworked \\
+\midrule
+Missed arithmetic questions & \PErrNCotQ & 100 & \PErrNVisCot & 100 \\
+\bottomrule
+\end{tabular}
+\caption{Error audit of the \DTestArith{} held-out arithmetic questions: missed questions per training run, classified by the values in the worked calculation, for the control (worked calculations, one run) and the combined model (with image-encoder LoRA, mean of 3 runs). Percentages are shares of the missed questions.}
+\label{tab:errors}
+\end{table}
+
+Of the \PErrNCotQ{} held-out arithmetic questions the control misses, \PErrCotQArithslip\% use exactly the values needed but get the arithmetic wrong (e.g.\ ``31.5 + 42.3 + 12.8 + 7.4 = 124''), \PErrCotQWrongvalues\% use other values from the chart and \PErrCotQMisread\% a value not in the chart. The image-encoder LoRA reduces both kinds of reading error, wrong values from \PErrCCotQWrongvalues{} to \PErrCVisCotWrongvalues{} per run and misreads from \PErrCCotQMisread{} to \PErrCVisCotMisread{}, but not the slips (\PErrCCotQArithslip{} and \PErrCVisCotArithslip{}), which make up \PErrVisCotArithslip\% of the combined model's misses. \textbf{Takeaway:} adapting the image encoder improves \emph{reading}, as intended, and what is left is mostly \emph{computing}, which a 360M-parameter language model does poorly. This is why handing the arithmetic to a tool~\cite{gao2023pal} works: the calculator fixes \PCalcFixedVisCotCalc{} answers per run and breaks \PCalcBrokenVisCotCalc{}, answers whose written expression evaluates to a wrong value although the model's stated result was right.
+
+\subsection{Failures by question type and style}
+Fig.~\ref{fig:byop} shows that single-series reading questions are answered well by every model, while the same questions on grouped-bar charts (marked *) remain much harder, presumably because the model must first match a legend entry to a color before it can read a bar. Counting the bars above a threshold stays low for every model, including the combined model, whose worked targets list those bars; second- and third-highest questions improve with the follow-up. The ``larger of two'' operation has a single held-out question because the round-trip check removed almost all of its rewrites (\CompareKept{} of \CompareTried{} kept; Llama tended to turn them into yes/no questions), so its bars in Fig.~\ref{fig:byop} carry no information. Among the held-out style values, dark backgrounds give the lowest accuracy for every model, but by under a point, and the diverse-style model's advantage over the fixed-style model is clearest there and on monospace fonts (Sec.~\ref{sec:results}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_examples.png}
+\caption{Held-out-style test charts as the models saw them, with answers of the zero-shot and seed-0 fixed- and diverse-style models (\checkmark/$\times$: relaxed correctness). From left: two questions all diverse-style models get right and all fixed-style models miss, the reverse case, and an arithmetic question all models miss.}
+\label{fig:examples}
+\end{figure*}
+
+\subsection{Examples}
+Of the \TestQ{} held-out questions (Fig.~\ref{fig:examples}), \ExDivWins{} are answered correctly by all three diverse-style models and wrongly by all three fixed-style models (\ExRankWins{} of them second- or third-highest questions), and \ExFixedWins{} the other way round, so the examples are illustrations rather than typical cases: most of the \DFixedDivSHeld-point difference comes from questions that the diverse-style models answer correctly more often across seeds, but not always. \ExAllWrong{} questions are missed by the zero-shot model and by every fixed- and diverse-style model, \ExAllWrongArithPct\% of them arithmetic, which is what motivated the worked-calculation targets.
+
+\subsection{Errors in the data itself}
+Our labels are computed from the table, so the answer is always right for the operation the code chose; errors can only enter through the question text. The round-trip check removes rewrites that Llama maps to a different operation, but it cannot catch every change of meaning: \RatioTimesMore{} of the \TestQ{} test questions ask ``how many times more'' for a ratio below one, and we did not check rewrites by hand.
+
+\subsection{Surprises}
+(1)~ChartQA did not move in any condition, although half of each training mix was real ChartQA data (Sec.~\ref{sec:discussion}). (2)~The fixed-style model's loss is not specific to held-out style values: most of it already appears on familiar diverse looks. (3)~The style advantage does not reach the template-only generator, and the follow-up gains there are about half as large as on Llama-written charts, so part of what the models learn is specific to our generator's tables. (4)~The combined model is no better than +Diverse styles at counting bars above a threshold, although its worked targets list those bars.

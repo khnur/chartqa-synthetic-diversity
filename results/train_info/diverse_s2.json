@@ -1,0 +1,14 @@
+{
+ "run": "diverse_s2",
+ "cond": "diverse",
+ "seed": 2,
+ "n_real": 7500,
+ "n_syn": 7500,
+ "steps": 937,
+ "batch": 16,
+ "lr": 0.0004,
+ "res": 1024,
+ "rank": 16,
+ "trainable_M": 8.68,
+ "minutes": 22.9
+}

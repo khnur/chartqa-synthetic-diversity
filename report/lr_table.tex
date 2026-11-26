@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Learning-rate sweep: validation accuracy (\%) after 300-step runs of the +Diverse styles condition (seed 0) on ChartQA validation bar charts (1{,}473 questions) and synthetic validation charts (896 questions). The rule fixed before the main runs picks the best mean (bold).}
+\label{tab:lr}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{2}{c}{Validation accuracy} & \\
+\cmidrule(lr){2-3}
+Learning rate & ChartQA (bar) & Synthetic & Mean \\
+\midrule
+$5\times10^{-5}$ & 64.2 & 39.8 & 52.0 \\
+$1\times10^{-4}$ & 64.6 & 40.4 & 52.5 \\
+$2\times10^{-4}$ & 65.1 & 42.1 & 53.6 \\
+\textbf{\boldmath$4\times10^{-4}$} & \textbf{\boldmath65.6} & \textbf{\boldmath42.6} & \textbf{\boldmath54.1} \\
+\bottomrule
+\end{tabular}
+\end{table}
