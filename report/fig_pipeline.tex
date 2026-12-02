@@ -142,7 +142,8 @@
   (q) at ([yshift=-0.2cm]img.south west) {prompt + question: \emph{``How many more electric vehicles is China selling than Japan?''}};
 \draw[line width=0.6pt, draw=black!75] (q.east) -| ([xshift=0.15cm]con.east);
 \node[anchor=north west, text width=2.95cm, draw=lorac, dashed, rounded corners=1pt, inner sep=2pt]
-  at ([yshift=-0.2cm]lm.south west) {follow-up target: China = 18.7, Japan = 8.2. 18.7 $-$ 8.2 = 10.5. Answer: 10.5};
+  (ft) at ([yshift=-0.2cm]lm.south west) {follow-up target: China = 18.7, Japan = 8.2. 18.7 $-$ 8.2 = 10.5. Answer: 10.5};
+\draw[lorac, dashed, line width=0.6pt] (ft.north -| ans.south) -- (ans.south);
 
 % 7: evaluation
 \node[txt=4.25cm] at (13.05,\RB-0.1) {%

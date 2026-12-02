@@ -302,13 +302,12 @@ def push_table(P):
             ("cot_calc", r"\;+worked calc., calculator"), ("viscot_calc", r"\;+both, calculator")]
     rows = [(t, name + (r"\,{\scriptsize(%d)}" % P["seeds"][t] if P["seeds"].get(t, 0) > 1 else "")) for t, name in rows
             if P["seeds"].get(t, 0) > 0]
-    L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{1.8pt}",
-         r"\caption{Raising accuracy further (\%; all models evaluated on the same machine; mean over training seeds, "
-         r"their number in parentheses when more than one, otherwise seed 0). Held-out styles: all questions and by type "
-         r"(as in Table~\ref{tab:breakdown}, with second/third highest and count-above-threshold questions moved from "
-         r"reading to rank/count). Templ.: template-only generator. "
-         r"Calculator: the arithmetic the model writes is evaluated in Python, keeping the sign of its answer (no retraining).}",
-         r"\label{tab:push}", r"\begin{tabular}{lcccccc}", r"\toprule",
+    L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{1.6pt}",
+         r"\caption{Follow-up ablation (\%; all evaluated on the L4 machine; seed count in parentheses when $>1$, else seed 0). "
+         r"Held-out columns split non-arithmetic questions into Table~\ref{tab:dataset}'s \emph{read.} (1{,}026) and \emph{rank/cnt.} (364) groups. "
+         r"Templ.: template-only generator. "
+         r"Calculator: evaluates written arithmetic in Python (no retraining; unsigned magnitude unless stated answer is negative).}",
+         r"\label{tab:push}", r"\begin{tabular}{@{}lcccccc@{}}", r"\toprule",
          r" & & \multicolumn{4}{c}{Synthetic, held-out styles} & \\", r"\cmidrule(lr){3-6}",
          r"Model & ChartQA & all & read. & rank/cnt. & arith. & Templ. \\", r"\midrule"]
     for t, name in rows:
@@ -324,9 +323,9 @@ def tex_tables(A):
     sets = ["chartqa_test", "syn_test_fixed", "syn_test_diverse", "syn_test_heldout", "tmpl_test_diverse"]
     best = {s: max(A["accuracy"][c][s] for c in A["accuracy"] if c != "zeroshot") for s in sets}
     L = [r"\begin{table*}[t]", r"\centering", r"\footnotesize",
-         r"\caption{Accuracy (\%) on each test set: mean $\pm$ standard deviation over three training seeds "
-         r"(zero-shot: one deterministic run). Bold: best fine-tuned estimate per column; significance in Table~\ref{tab:contrasts}. "
-         r"Differences in the text use unrounded accuracies and can differ by 0.1 from differences of these entries.}",
+         r"\caption{Accuracy (\%) on each test set: mean $\pm$ std over three seeds "
+         r"(zero-shot: one deterministic run). Bold: best fine-tuned score in columns with a significant gain over Real only (significance in Table~\ref{tab:contrasts}). "
+         r"Text differences use unrounded values and may differ by 0.1.}",
          r"\label{tab:main}",
          r"\begin{tabular}{lccccc}", r"\toprule",
          r" & ChartQA & \multicolumn{3}{c}{Synthetic test charts (Llama tables and questions)} & Template-only \\",
@@ -337,7 +336,7 @@ def tex_tables(A):
         for s in sets:
             v = A["accuracy"][c][s]
             t = "%.1f" % v
-            if c != "zeroshot" and abs(v - best[s]) < 1e-9:
+            if c != "zeroshot" and s != "chartqa_test" and abs(v - best[s]) < 1e-9:
                 t = r"\textbf{%s}" % t
             sd = A.get("seed_sd", {}).get(c, {}).get(s)
             cells.append(t + (r"\,{\scriptsize$\pm$%.1f}" % sd if sd is not None else ""))
@@ -351,8 +350,8 @@ def tex_tables(A):
     L = [r"\begin{table*}[t]", r"\centering", r"\footnotesize",
          r"\caption{Planned contrasts: difference in accuracy (points) between two conditions, with paired bootstrap 95\% "
          r"confidence intervals over charts (5,000 resamples). Intervals that exclude zero are in bold.}", r"\label{tab:contrasts}",
-         r"\setlength{\tabcolsep}{2.8pt}",
-         r"\begin{tabular}{lccccc}", r"\toprule",
+         r"\setlength{\tabcolsep}{2.4pt}",
+         r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
          r"Contrast & ChartQA test & Syn.\ fixed styles & Syn.\ familiar diverse & Syn.\ held-out styles & Template-only gen. \\",
          r"\midrule"]
     for a, b, name in rows:
@@ -367,16 +366,15 @@ def tex_tables(A):
 
     s = "syn_test_heldout"
     n = A["by_heldout_attr"]["fixed"]["n"]
-    L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3.2pt}",
-         r"\caption{Held-out-style test broken down (accuracy, \%%, mean over seeds). Reading: value lookup, highest, "
-         r"lowest, second/third highest, comparison, yes/no and count-above-threshold questions; arithmetic: "
-         r"differences, sums, averages, totals, ranges and ratios. "
-         r"A chart can carry several held-out attributes (dark: %s questions, monospace: %s, warm: %s). "
-         r"Last column: the same questions in plain template wording (--: not evaluated).}" % (fmt_int(n["dark"]), fmt_int(n["mono_font"]), fmt_int(n["warm_palette"])),
-         r"\label{tab:breakdown}", r"\begin{tabular}{lcccccc}", r"\toprule",
+    L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{2.2pt}",
+         r"\caption{Held-out-style accuracy breakdown (\%\%, 3-seed mean). \emph{Non-arith.} combines the reading and rank/count "
+         r"groups from Table~\ref{tab:dataset} (1{,}390 questions); \emph{Arith.} is the 1{,}473 arithmetic questions. "
+         r"Held-out attributes can overlap on a chart (dark: %s; monospace: %s; warm: %s). "
+         r"Last column: same questions in template wording (--: not run).}" % (fmt_int(n["dark"]), fmt_int(n["mono_font"]), fmt_int(n["warm_palette"])),
+         r"\label{tab:breakdown}", r"\begin{tabular}{@{}lcccccc@{}}", r"\toprule",
          r" & \multicolumn{2}{c}{Question type} & \multicolumn{3}{c}{Held-out attribute} & Template- \\",
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-6}",
-         r"Condition & Read. & Arith. & Dark & Mono & Warm & worded Q. \\", r"\midrule"]
+         r"Condition & Non-arith. & Arith. & Dark & Mono & Warm & worded Q. \\", r"\midrule"]
     short = {"zeroshot": "Zero-shot", "real": "Real only", "fixed": "+Fixed styles", "diverse": "+Diverse styles", "tdiverse": "+Template wording"}
     for c in ("zeroshot", "real", "fixed", "diverse", "tdiverse"):
         g, at = A["by_group"][c][s], A["by_heldout_attr"][c]
