@@ -367,7 +367,7 @@ def tex_tables(A):
     s = "syn_test_heldout"
     n = A["by_heldout_attr"]["fixed"]["n"]
     L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{2.2pt}",
-         r"\caption{Held-out-style accuracy breakdown (\%\%, 3-seed mean). \emph{Non-arith.} combines the reading and rank/count "
+         r"\caption{Held-out-style accuracy breakdown (\%%, 3-seed mean; zero-shot: 1 run). \emph{Non-arith.} combines the reading and rank/count "
          r"groups from Table~\ref{tab:dataset} (1{,}390 questions); \emph{Arith.} is the 1{,}473 arithmetic questions. "
          r"Held-out attributes can overlap on a chart (dark: %s; monospace: %s; warm: %s). "
          r"Last column: same questions in template wording (--: not run).}" % (fmt_int(n["dark"]), fmt_int(n["mono_font"]), fmt_int(n["warm_palette"])),
